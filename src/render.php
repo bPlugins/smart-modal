@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 $id = wp_unique_id( 'bpsmb_smart_modal_block-' );
 ?>
 <div 

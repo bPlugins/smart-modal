@@ -28,8 +28,8 @@ export const TinyEditor = ({ value = '', onChange, media_button = true, quicktag
 
           // Handle all content changes
           const updateContent = () => {
-            const content = editor.getContent();
-            onChange(content);
+            // const content = editor.getContent();
+            onChange(editor.getContent());
           };
 
           // Add multiple event listeners for better content tracking

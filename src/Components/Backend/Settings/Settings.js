@@ -2,12 +2,13 @@ import { InspectorControls } from '@wordpress/block-editor';
 import { TabPanel } from '@wordpress/components';
 
 // Settings Components
-import { tabController } from '../../../../../bpl-tools/utils/functions';
+import { tabController, updateData } from '../../../../../bpl-tools/utils/functions';
 import { generalStyleTabs } from '../../../utils/options';
 import General from './General/General';
 import Style from './Style/Style';
 
-const Settings = ({ attributes, setAttributes }) => {
+const Settings = props => {
+	const { attributes, setAttributes } = props;
 
 	// update object 
 	const updateObject = (attr, key, val) => {
@@ -15,19 +16,21 @@ const Settings = ({ attributes, setAttributes }) => {
 		newAttr[key] = val;
 		setAttributes({ [attr]: newAttr })
 	}
-	const generalProps = { attributes, setAttributes, updateObject };
-	const styleProps = { attributes, updateObject, setAttributes };
+
+	const updateObj = (property, val, ...props) => {
+		setAttributes({ [property]: updateData(attributes[property], val, ...props) });
+	}
 
 	return <>
 		<InspectorControls>
 
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
 				{'general' === tab.name && <>
-					<General {...generalProps} />
+					<General {...props} updateObj={updateObj} updateObject={updateObject} />
 				</>}
 
 				{'style' === tab.name && <>
-					<Style {...styleProps} />
+					<Style {...props} updateObj={updateObj} updateObject={updateObject} />
 				</>}
 			</>}</TabPanel>
 		</InspectorControls>

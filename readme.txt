@@ -1,10 +1,10 @@
-=== Smart Modal ===
+=== Smart Modal - Modal plugin for WP ===
 Contributors:abuhayat, bplugins, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: modal, popup, content, gallery, Gutenberg block
 Requires at least: 6.5+
 Tested up to: 6.7.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -23,7 +23,6 @@ Smart Modal is an ideal tool for highlighting unique content, quickly sharing li
 - **Customizable Settings**: Easily modify modal appearance and behavior through the block settings sidebar.
 - **Responsive Design**: Ensures your modals look great on all devices.
 - **Unlimited Use**: Reuse the block as many times as needed on your website.
-
 
 
 = How to use Smart Modal =
@@ -92,16 +91,19 @@ You can use unlimited times as you want.
 
 = Where can I get support? =
 
-You can post your questions on the [support forum here](https://wordpress.org/support/plugin/plugin-slug/)
+You can post your questions on the [support forum here](https://wordpress.org/support/plugin/smart-modal/)
 
 
 == Screenshots ==
 
-1. Screenshot 1
-2. Screenshot 2
+1. Settings
+2. Default
 
 
 == Changelog ==
+
+= 1.0.1 - 12 Jan 2025 =
+* Some issues fixed.
 
 = 1.0.0 =
 * Initial Release
@@ -109,14 +111,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Upgrade Notice ==
 
+= 1.0.1 - 12 Jan 2025 =
+* Some issues fixed.
+
 = 1.0.0 =
 * Initial Release
-
-
-== Developer Notes ==
-
-* Public source code GitHub link for review, study, and contribute.
-
-https://github.com/bPlugins/smart-modal
-
-For more information on how to contribute to this plugin, please visit our GitHub repository.
