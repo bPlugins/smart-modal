@@ -115,13 +115,14 @@
     "title": {
       "type": "object",
       "default": {
+        "tag": "h2",
         "typo": {
           "fontSize": {
-            "desktop": 18,
+            "desktop": 28,
             "tablet": 16,
             "mobile": 14
           },
-          "fontWeight": 400,
+          "fontWeight": 500,
           "lineHeight": "135%"
         },
         "color": "#000"

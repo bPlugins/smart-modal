@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { produce } from 'immer';
-import { PanelBody, __experimentalBoxControl as BoxControl, RangeControl, __experimentalUnitControl as UnitControl, PanelRow, __experimentalBorderBoxControl as BorderBoxControl } from '@wordpress/components';
+import { PanelBody, __experimentalBoxControl as BoxControl, RangeControl, __experimentalUnitControl as UnitControl, PanelRow, __experimentalBorderBoxControl as BorderBoxControl, SelectControl } from '@wordpress/components';
 import { Typography, ColorsControl, ShadowControl, Label, ColorControl } from '../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../bpl-tools/Components/Deprecated';
 import { pxUnit, emUnit, perUnit } from '../../../../../../bpl-tools/utils/options';
+import { titleTag } from '../../../../utils/options';
 
 const Style = ({ attributes, updateObject, setAttributes }) => {
 
@@ -59,6 +60,9 @@ const Style = ({ attributes, updateObject, setAttributes }) => {
         </PanelBody>
 
         <PanelBody className='bPlPanelBody bpsmbPanelBody' title={__('Title', 'smart-modal')} initialOpen={false}>
+
+            <SelectControl label={__('Tag', 'Slider')} options={titleTag} labelPosition='left' value={title?.tag || 'h2'} onChange={val => updateObject('title', 'tag', val)} />
+
             <Typography className='mt10' label={__('Typography', 'smart-modal')} value={title?.typo} onChange={val => updateObject("title", "typo", val)} produce={produce} />
 
             <ColorControl className="mt20" label={__('Color', 'smart-modal')} value={title?.color} onChange={val => updateObject("title", "color", val)} />

@@ -1,10 +1,10 @@
 === Smart Modal - Modal plugin for WP ===
 Contributors:abuhayat, bplugins, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
-Tags: modal, popup, content, gallery, Gutenberg block
+Tags: modal, popup, content, gallery, block
 Requires at least: 6.5+
 Tested up to: 6.7.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -102,6 +102,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.2 - 15 Jan, 2025 =
+* new feature add - title tag
+
 = 1.0.1 - 12 Jan 2025 =
 * Some issues fixed.
 
@@ -110,6 +113,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.0.2 - 15 Jan, 2025 =
+* new feature add - title tag
 
 = 1.0.1 - 12 Jan 2025 =
 * Some issues fixed.

@@ -30,11 +30,11 @@ const General = ({ attributes, updateObj, updateObject, setAttributes }) => {
         </PanelBody>
 
 
-        <PanelBody className='bPlPanelBody' title={__('Button', 'smart-modal')} initialOpen={false}>
+        <PanelBody className='bPlPanelBody bpsmbPanelBody' title={__('Button', 'smart-modal')} initialOpen={false}>
             <ToggleControl className='mb20' label={__('Full width', 'smart-modal')} checked={button?.isFullWidth} onChange={val => updateObject("button", "isFullWidth", val)} />
 
             {
-                !button?.isFullWidth && <SelectControl label="Size" value={button?.align} options={btnAlignOpt} onChange={(val) => updateObject("button", "align", val)} />
+                !button?.isFullWidth && <SelectControl label={__('Position', 'smart-modal')} labelPosition='side' value={button?.align} options={btnAlignOpt} onChange={(val) => updateObject("button", "align", val)} />
             }
 
         </PanelBody>

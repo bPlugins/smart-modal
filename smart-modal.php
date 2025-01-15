@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Smart Modal
  * Description: You can quickly display the title and content in a customizable popup modal by using the Smart Modal plugin.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -35,7 +35,7 @@ class BPSMB_Smart_Modal {
 	}
 	
 	public function defined_constants() {
-		define( 'BPSMB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.1' );
+		define( 'BPSMB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.2' );
 		define( 'BPSMB_DIR_URL', plugin_dir_url( __FILE__ ) );
 		define( 'BPSMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	}
