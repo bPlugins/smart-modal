@@ -63,6 +63,7 @@ $primaryColor: #4527a4;
 					right: 15px;
 					top: 15px;
 					cursor: pointer;
+					z-index: 9999;
 
 					svg {
 						&:hover {}

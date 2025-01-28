@@ -54,6 +54,7 @@
   right: 15px;
   top: 15px;
   cursor: pointer;
+  z-index: 9999;
 }
 
 /*# sourceMappingURL=view.css.map*/

@@ -10,6 +10,7 @@ const Style = ({ attributes, EleId }) => {
 	const { width } = modal;
 	const { desktop, tablet, mobile } = width;
 
+
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 
