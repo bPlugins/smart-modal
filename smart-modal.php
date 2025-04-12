@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Smart Modal
- * Description: You can quickly display the title and content in a customizable popup modal by using the Smart Modal plugin.
- * Version: 1.0.3
+ * Description: Modal builder block. Create popup/modal easily.
+ * Version: 1.0.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -19,10 +19,11 @@ class BPSMB_Smart_Modal {
 
 	private function __construct()
 	{
-		$this->load_classes();
 		$this->defined_constants();
+		$this->load_classes();
 
 		add_action( 'init', [ $this, 'onInit' ] );
+		add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
 	}
 
 	public static function get_instance(){
@@ -35,12 +36,23 @@ class BPSMB_Smart_Modal {
 	}
 	
 	public function defined_constants() {
-		define( 'BPSMB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.3' );
-		define( 'BPSMB_DIR_URL', plugin_dir_url( __FILE__ ) );
+		define( 'BPSMB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.4' );
+		define( 'BPSMB_DIR_URL', plugin_dir_url(__FILE__) );
 		define( 'BPSMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	}
 
-	public function load_classes() { }
+	public function load_classes() {
+		require_once plugin_dir_path(__FILE__) . '/shortcode/admin-menu.php';
+		new BPSMB_SModal\BPSMB_Admin_Menu();
+	 }
+
+	 public function adminEnqueueScripts($hook)
+	 {
+		 if ('edit.php' === $hook || 'post.php' === $hook) {
+			 wp_enqueue_style('bpsmbAdmin', BPSMB_DIR_URL . 'assets/css/admin.css', [], BPSMB_VERSION);
+			 wp_enqueue_script('bpsmbAdmin', BPSMB_DIR_URL . 'assets/js/admin.js', ['wp-i18n'], BPSMB_VERSION, true);
+		 }
+	 }
 
 	public function onInit(){
 		register_block_type( __DIR__ . '/build' );

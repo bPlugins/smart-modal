@@ -1,15 +1,15 @@
-=== Smart Modal - Modal plugin for WP ===
+=== Smart Modal - Popup builder plugin for WP ===
 Contributors:abuhayat, bplugins, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: modal, popup, content, gallery, block
 Requires at least: 6.5+
-Tested up to: 6.7.1
-Stable tag: 1.0.3
+Tested up to: 6.7.2
+Stable tag: 1.0.4
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-You can quickly display the title and content in a customizable popup modal by using the Smart Modal plugin.
+Modal builder block. Create popup/modal easily.
 
 == Description ==
 
@@ -102,6 +102,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.4 - 12 April, 2025 =
+* Changed the default text and block title.
+
 = 1.0.3 - 28 Jan, 2025 = 
 * Close Icon Problem solve
 
@@ -116,6 +119,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.0.4 - 12 April, 2025 =
+* Changed the default text and block title.
 
 = 1.0.3 - 28 Jan, 2025 = 
 * Close Icon Problem solve

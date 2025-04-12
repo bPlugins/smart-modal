@@ -5,7 +5,7 @@
 	"version": "1.0.0",
 	"title": "Smart Modal",
 	"category": "widgets",
-	"description": "You can quickly display the title and content in a customizable popup modal by using the Smart Modal plugin.",
+	"description": "Modal builder block. Create popup/modal easily.",
 	"keywords": [
 		"modal",
 		"popup",
@@ -22,9 +22,9 @@
 		"content": {
 			"type": "object",
 			"default": {
-				"btnText": "Open Financial Services Modal",
-				"title": "Financial Services",
-				"desc": ""
+				"btnText": "Open Modal",
+				"title": "Modal Title",
+				"desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tempor commodo elit id volutpat. Nulla ultrices, mi at dictum commodo, tortor tortor mattis leo, vel iaculis nulla urna sit amet justo. Sed porttitor nibh at nibh malesuada lobortis. Sed ac condimentum dolor. Vestibulum cursus nulla nisi, non tincidunt sapien hendrerit sed. Ut gravida lacus ac lacinia rutrum. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;"
 			}
 		},
 		"button": {

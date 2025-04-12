@@ -1,0 +1,112 @@
+<?php
+namespace BPSMB_SModal;
+
+if (!defined('ABSPATH')) {exit;}
+
+class BPSMB_Admin_Menu{
+
+	public $post_type = 'bpsmb';
+
+	public function __construct(){
+		add_action( 'init', [$this, 'onInit'], 20 );
+		add_shortcode( 'bpsmb-smart-modal', [$this, 'onAddShortcode'], 20 );
+		add_filter( 'manage_bpsmb_posts_columns', [$this, 'manageLPBPostsColumns'], 10 );
+		add_action( 'manage_bpsmb_posts_custom_column', [$this, 'manageBSBPostsCustomColumns'], 10, 2 );
+		add_action( 'use_block_editor_for_post', [$this, 'useBlockEditorForPost'], 999, 2 );	
+	}
+
+	function onInit(){
+		$menuIcon = "<svg xmlns='http://www.w3.org/2000/svg' width='20px' height='20px' fill='#fff' viewBox='0 0 20 20'><path d='M16 2H7.979C6.88 2 6 2.88 6 3.98V12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 10H8V4h8v8zM4 10H2v6c0 1.1.9 2 2 2h6v-2H4v-6z' /></svg>";
+
+		register_post_type( $this->post_type, [
+			'labels'				=> [
+				'name'			=> __( 'Smart Modal', 'smart-modal' ),
+				'singular_name'	=> __( 'Smart Modal', 'smart-modal' ),
+				'add_new'		=> __( 'Add New Modal', 'smart-modal' ),
+				'add_new_item'	=> __( 'Add New Modal', 'smart-modal' ),
+				'edit_item'		=> __( 'Edit', 'smart-modal' ),
+				'new_item'		=> __( 'New', 'smart-modal' ),
+				'view_item'		=> __( 'View', 'smart-modal' ),
+				'item_published' => __('Publish Modal', 'smart-modal'),
+				'item_updated'	=> __('Update Modal', 'smart-modal'),
+				'item_trashed'  => __('Modal trashed', 'smart-modal'),
+				'search_items'	=> __( 'Search', 'smart-modal'),
+				'not_found'		=> __( 'Sorry, we couldn\'t find the that you are looking for.', 'smart-modal' )
+			],
+			'public'				=> false,
+			'show_ui'				=> true, 		
+			'show_in_rest'			=> true,							
+			'publicly_queryable'	=> false,
+			'exclude_from_search'	=> true,
+			'menu_position'			=> 14,
+			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ),		
+			'has_archive'			=> false,
+			'hierarchical'			=> false,
+			'capability_type'		=> 'page',
+			'rewrite'				=> [ 'slug' => 'bpsmb' ],
+			'supports'				=> [ 'title', 'editor' ],
+			'template'				=> [ ['bpsmb/smart-modal-block'] ],
+			'template_lock'			=> 'all',
+		]); // Register Post Type
+	}
+
+	public function onAddShortcode( $atts ) {
+        $post_id = $atts['id'];
+        $post = get_post( $post_id );
+        if ( !$post ) {
+            return '';
+        }
+        if ( post_password_required( $post ) ) {
+            return get_the_password_form( $post );
+        }
+        switch ( $post->post_status ) {
+            case 'publish':
+                return $this->displayContent( $post );
+            case 'private':
+                if (current_user_can('read_private_posts')) {
+                    return $this->displayContent( $post );
+                }
+                return '';
+            case 'draft':
+            case 'pending':
+            case 'future':
+                if ( current_user_can( 'edit_post', $post_id ) ) {
+                    return $this->displayContent( $post );
+                }
+                return '';
+            default:
+                return '';
+        }
+    }
+	
+    public function displayContent( $post ){
+        $blocks = parse_blocks( $post->post_content );
+        return render_block( $blocks[0] );
+    }
+
+	function manageLPBPostsColumns( $defaults ) {
+		unset( $defaults['date'] );
+		$defaults['shortcode'] = 'ShortCode';
+		$defaults['date'] = 'Date';
+		return $defaults;
+	}
+
+	function manageBSBPostsCustomColumns( $column_name, $post_ID ) {
+		if ( $column_name == 'shortcode' ) {
+			echo "<div class='bpsmbFrontShortcode' id='bpsmbFrontShortcode-$post_ID'>
+				<input value='[bpsmb-smart-modal id=$post_ID]' onclick='bsbHandleShortcode( $post_ID )'>
+				<span class='tooltip'>Copy To Clipboard</span>
+			</div>";
+		}
+	}
+
+	function useBlockEditorForPost($use, $post){
+		if ($this->post_type === $post->post_type) {
+			return true;
+		}
+		return $use;
+	}
+}
+
+ 
+ 
