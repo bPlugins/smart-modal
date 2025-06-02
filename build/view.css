@@ -1,1 +1,60 @@
-.wp-block-bpsmb-smart-modal-block,.wp-block-bpsmb-smart-modal-block *{box-sizing:border-box}.wp-block-bpsmb-smart-modal-block h1,.wp-block-bpsmb-smart-modal-block h2,.wp-block-bpsmb-smart-modal-block h3,.wp-block-bpsmb-smart-modal-block h4,.wp-block-bpsmb-smart-modal-block h5,.wp-block-bpsmb-smart-modal-block h6,.wp-block-bpsmb-smart-modal-block p{margin:0}.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_button_area .btn{border:none;border-radius:10px;cursor:pointer;text-align:center}.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_modal_main_area{align-items:center;display:flex;height:100%;justify-content:center;left:0;overflow-y:auto;position:fixed;top:0;width:100%;z-index:9999}.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_modal_main_area .modal_area{background:#fff;border-radius:7px;box-shadow:0 4px 6px rgba(0,0,0,.1);margin:auto;padding:20px;position:relative;z-index:99999}.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_modal_main_area .modal_area h2{margin:0}.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_modal_main_area .modal_area .desc{margin-top:10px}.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_modal_main_area .modal_area .closeIcon{cursor:pointer;position:absolute;right:15px;top:15px;z-index:9999}
+/*!******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ../plugin-slug/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!../plugin-slug/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!../plugin-slug/node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/style.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************/
+.wp-block-bpsmb-smart-modal-block {
+  box-sizing: border-box;
+}
+.wp-block-bpsmb-smart-modal-block * {
+  box-sizing: border-box;
+}
+.wp-block-bpsmb-smart-modal-block h1,
+.wp-block-bpsmb-smart-modal-block h2,
+.wp-block-bpsmb-smart-modal-block h3,
+.wp-block-bpsmb-smart-modal-block h4,
+.wp-block-bpsmb-smart-modal-block h5,
+.wp-block-bpsmb-smart-modal-block h6,
+.wp-block-bpsmb-smart-modal-block p {
+  margin: 0;
+}
+.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_button_area .btn {
+  text-align: center;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_modal_main_area {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_modal_main_area .modal_area {
+  position: relative;
+  margin: auto;
+  background: #fff;
+  border-radius: 7px;
+  z-index: 99999;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_modal_main_area .modal_area h2 {
+  margin: 0;
+}
+.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_modal_main_area .modal_area .desc {
+  margin-top: 10px;
+}
+.wp-block-bpsmb-smart-modal-block .bpsmb_modal_plugin .bpsmb_modal_main_area .modal_area .closeIcon {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+/*# sourceMappingURL=view.css.map*/

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Smart Modal
  * Description: Modal builder block. Create popup/modal easily.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -36,7 +36,7 @@ class BPSMB_Smart_Modal {
 	}
 	
 	public function defined_constants() {
-		define( 'BPSMB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.4' );
+		define( 'BPSMB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.5' );
 		define( 'BPSMB_DIR_URL', plugin_dir_url(__FILE__) );
 		define( 'BPSMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	}
