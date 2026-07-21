@@ -6,6 +6,7 @@ import { tabController, updateData } from '../../../../../bpl-tools/utils/functi
 import { generalStyleTabs } from '../../../utils/options';
 import General from './General/General';
 import Style from './Style/Style';
+import Trigger from './Trigger/Trigger';
 
 const Settings = props => {
 	const { attributes, setAttributes } = props;
@@ -27,6 +28,10 @@ const Settings = props => {
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
 				{'general' === tab.name && <>
 					<General {...props} updateObj={updateObj} updateObject={updateObject} />
+				</>}
+
+				{'trigger' === tab.name && <>
+					<Trigger {...props} updateObj={updateObj} updateObject={updateObject} />
 				</>}
 
 				{'style' === tab.name && <>

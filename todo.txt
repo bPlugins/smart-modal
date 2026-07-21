@@ -1,0 +1,302 @@
+SMART MODAL — FEATURE PLAN (FREE vs PRO)
+Generated: 2026-07-20 (v1.0.5 কোড অডিটের ভিত্তিতে)
+=========================================================
+
+#########################################################
+v1.2.0-তে যা যা যোগ হলো (2026-07-21) — সবই FREE
+#########################################################
+adoption লক্ষ্য: Pro plan-এর ~50% ফিচার free-তে আনা হলো। Pro infra নেই বলে gating নেই।
+কোনো block.json attribute rename/type-change হয়নি — শুধু নতুন attribute/key যোগ, তাই পুরনো
+সব ব্লক default 'classic' মোডে হুবহু আগের মতোই কাজ করে (100% backward-compatible)।
+
+A) Content — InnerBlocks সাপোর্ট
+   - নতুন attribute: contentSource ('classic' | 'blocks', default 'classic')
+   - General ট্যাবে "Modal Content" সিলেক্টর → ইউজার Classic (Title+Text) বা Block Editor বেছে নেয়
+   - blocks মোডে মোডালের ভেতরে যেকোনো Gutenberg block (image/form/video/columns...)
+   - EDITOR UX (v1.2.0): এডিটরে trigger button-এ ক্লিক করলে আসল modal preview খোলে —
+     classic হলে title+desc preview, blocks হলে modal-এর ভেতরেই LIVE Gutenberg editor (InnerBlocks)।
+     InnerBlocks শুধু editor-only বলে Edit.js থেকে children হিসেবে Button→Modal-এ পাস হয় (shared
+     Modal/Button-এ import করা হয় না, নইলে frontend view.js ভাঙত)। editor-এ overlay-click/ESC/
+     auto-close বন্ধ রাখা হয় যাতে ব্লক এডিট করার সময় ভুলে বন্ধ না হয়।
+   - save.js এখন InnerBlocks.Content persist করে + deprecated save:()=>null (পুরনো ব্লক validate)
+   - render.php server-side $content দেয়; view.js আসল DOM node মোডালে reparent করে (form/script কাজ করে)
+   - files: src/save.js, block.json, General.js, Edit.js, render.php, view.js, Button.js, Modal.js
+
+B) Advanced Triggers (7টা নতুন) — Trigger ট্যাব, src/utils/triggers.js
+   - Scroll depth (%), Exit-intent, Inactivity (idle sec), Element-in-view (CSS selector),
+     Click any element (custom selector), After N page views, Time on site (cumulative)
+   - editor-এ auto-trigger বন্ধ; frontend gating-এর সাথে যুক্ত
+
+C) Display Rules / Targeting — নতুন attribute: displayRules, src/utils/displayRules.js
+   - Device visibility (desktop/tablet/mobile), New vs Returning visitor,
+     Frequency capping (X বার → N দিন pause), URL-parameter targeting (show/hide),
+     Scheduling (start/end datetime — campaign window)
+
+D) Layout & Display Modes — নতুন attribute: layout
+   - Display mode: Modal / Slide-in corner / Notification bar (top,bottom) / Fullscreen
+   - Size presets (small/medium/large/custom), Overlay blur (backdrop-filter)
+   - Floating trigger button (4 কোণা)
+
+E) Animation library
+   - Fade, Slide Up/Down/Left/Right, Zoom, Bounce, Flip (duration control সহ)
+
+version bump: 1.1.0 → 1.2.0 (smart-modal.php, block.json, package.json)
+readme.txt: features + changelog + upgrade notice আপডেট করা হয়েছে
+#########################################################
+
+=========================================================
+
+বর্তমান অবস্থা — কোডে যা আছে
+---------------------------------------
+- Trigger: শুধু বাটনে ক্লিক (Button.js:16 → setModal(true))। readme.txt-এর title-এ "Trigger Options"
+  বলা আছে কিন্তু scroll/exit-intent/delay/page-load কোনো ট্রিগারই নেই — misleading claim।
+- Close: overlay ক্লিক + close icon ক্লিক (Modal.js:6-21)। ESC key, auto-close নেই।
+- Content: ফিক্সড schema — btnText, title (h1-h6/p/div), desc (TinyMCE rich text)। InnerBlocks নেই,
+  তাই মোডালের ভেতরে অন্য কোনো ব্লক বসানো যায় না।
+- Styling: বাটন (typo/colors/border/padding/radius/shadow/hover-shadow), মোডাল (responsive width,
+  border, radius, padding, overlay+bg color), close icon color/hover, title tag+typo+color — rich।
+- Targeting/display rules: কিছুই নেই। Animation: নেই। Analytics: নেই।
+- Extra: CPT `bpsmb` + shortcode [bpsmb-smart-modal id=X], admin list-table-এ shortcode copy।
+- Licensing/Pro infra: শূন্য (no Freemius/EDD/gating) — Pro আনতে হলে greenfield।
+
+=========================================================
+0) আগে ঠিক করা দরকার — BUG / QUALITY FIX (free, ছোট কাজ)
+=========================================================
+[x] readme.txt-এর "Trigger Options" claim ঠিক করা হয়েছে — এখন সত্যি, নিচের trigger system যোগ হয়েছে
+[x] block.json version আর plugin version sync করা হয়েছে (দুটোই 1.1.0)
+[x] Modal.js — desc এখন <div className="desc"> এ রেন্ডার হয় (আগে <p> এ ছিল)
+[x] Accessibility — role="dialog", aria-modal, aria-label, focus-on-open, close icon-এ keydown
+    (Enter/Space) handler যোগ হয়েছে
+[x] Modal খোলা অবস্থায় body scroll lock (overflow:hidden) যোগ হয়েছে
+[x] admin-menu.php — shortcode_atts() + absint() দিয়ে sanitize করা হয়েছে, post_type check যোগ হয়েছে
+[~] smart-modal.php-এর BPSMB_VERSION localhost hack রিভিউ করা হয়েছে — ইচ্ছাকৃত dev cache-busting,
+    পরিবর্তনের দরকার নেই, তাই রেখে দেওয়া হয়েছে
+
+=========================================================
+1) FREE ভার্সনে যোগ করার ফিচার (adoption বাড়াতে, gate নয়)
+=========================================================
+[x] Trigger system — নতুন "Trigger" সেটিংস ট্যাব যোগ হয়েছে (block.json "trigger" attribute):
+    - On click (default), On page load, On time delay (N seconds, RangeControl)
+    - trigger !== 'click' হলে "hide trigger element" toggle দেখা যায়
+[x] ESC key দিয়ে close (Modal.js keydown listener, Close Behavior panel থেকে on/off করা যায়)
+[x] Basic animation: None/Fade/Slide Up + duration control (ms) — Trigger ট্যাবে
+[x] Modal position (center/top/bottom) — Trigger ট্যাবে
+[x] "Show once per session" toggle (sessionStorage, EleId-키 করা) — trigger !== 'click' হলে দেখা যায়
+[x] Button-এ icon (arrow/external-link/plus, left/right position) — General ট্যাবে
+[x] Close button show/hide toggle + overlay-click-close on/off toggle — Close Behavior প্যানেলে
+
+-- Styling gap --
+[x] Button hover color (text/bg) — Style ট্যাবে "Hover Text/Background Color"
+[x] Close icon size control (RangeControl, Style ট্যাবে Modal panel-এ)
+[x] Modal max-height + overflow scroll (responsive desktop/tablet/mobile, Style ট্যাবে)
+[x] z-index control (Trigger ট্যাবের Advanced panel-এ, RangeControl)
+[x] Title/desc spacing control + title hide toggle — Style ট্যাবে Title panel-এ
+
+-- Behavior/UX --
+[x] Trigger element type: Button/Text Link/Image — General ট্যাবে "Trigger Type" select
+[x] URL hash দিয়ে open (Trigger ট্যাবে "URL Hash ID" ফিল্ড, hashchange listener সহ)
+[x] Auto-close countdown (Close Behavior প্যানেলে seconds + countdown toggle)
+[x] Secondary dismiss button (Close Behavior প্যানেলে টেক্সট ফিল্ড, খালি রাখলে hidden)
+
+-- Misc --
+[x] Per-block Custom CSS box (Trigger ট্যাবের Advanced panel-এ, CustomCodeEditor দিয়ে)
+[~] RTL — close icon position CSS logical property (inset-inline-end) দিয়ে ঠিক করা হয়েছে;
+    পুরো RTL সাইটে visually যাচাই করা হয়নি, টেস্টের সময় দেখে নিও
+[x] ৩টা free style preset (Light/Dark/Brand) — Style ট্যাবের উপরে "Presets" panel-এ এক-ক্লিক বাটন
+
+=========================================================
+2) PRO ফিচার প্ল্যান
+=========================================================
+** আপডেট 2026-07-21 (v1.2.0): adoption-এর জন্য নিচের Pro list-এর ~50% ফিচার FREE-তে
+   রিলিজ করা হয়েছে (নিচে [x] → FREE v1.2.0 দিয়ে চিহ্নিত)। Pro infra এখনো greenfield;
+   gating নেই বলে এগুলো এখন সব ইউজারের জন্য। যেগুলো infra/API/DB লাগে (geo, Woo, analytics,
+   integrations, licensing, spin-to-win, multi-step, templates) সেগুলো Pro-তেই রাখা হলো।
+
+A) Advanced Triggers (মূল selling point)
+[x] Scroll-depth trigger (X% scroll হলে) → FREE v1.2.0
+[x] Exit-intent (desktop: mouseleave viewport top) → FREE v1.2.0  (mobile intent পরে)
+[x] Inactivity trigger (N সেকেন্ড idle থাকলে) → FREE v1.2.0
+[x] Element-in-view trigger (নির্দিষ্ট CSS selector viewport-এ এলে) → FREE v1.2.0
+[x] Custom selector click trigger (যেকোনো existing button/link/menu item-এ ক্লিক করলে মোডাল খুলবে —
+    এটা খুবই চাওয়া হয়: বাটন ছাড়াই যেকোনো এলিমেন্টকে trigger বানানো) → FREE v1.2.0
+[x] Page-view count trigger — সাইটে N পেজ দেখার পরে দেখাও (engaged visitor ধরা) → FREE v1.2.0
+[x] Total time-on-site trigger (এক পেজ না, পুরো session জুড়ে cumulative) → FREE v1.2.0
+[ ] Multiple triggers combine (OR logic)  ← Pro-তে থাকল
+
+B) Display Rules / Targeting
+[ ] Page/Post targeting — include/exclude by ID, post type, category/tag, homepage/archive  ← Pro (server-side)
+[ ] User targeting — logged-in/out, specific role  ← Pro (server-side)
+[x] Device visibility — desktop/tablet/mobile show-hide → FREE v1.2.0 (client-side visibility rule)
+[x] URL parameter / referrer targeting (?utm_source=... হলে দেখাও) → FREE v1.2.0
+[x] Scheduling — start/end datetime (campaign mode) → FREE v1.2.0
+[x] Frequency capping — "X বার দেখানোর পর N দিন বন্ধ" (localStorage) → FREE v1.2.0
+[x] New vs returning visitor targeting → FREE v1.2.0
+[ ] Geo/country targeting (GeoIP API লাগবে — Cloudflare header বা MaxMind)
+[ ] Smart re-targeting — dismiss করা vs convert করা ইউজারের ভিন্ন আচরণ (converted হলে আর দেখাবে না)
+[ ] Adblock detection — adblock ইউজারদের জন্য আলাদা মেসেজ দেখানো
+[ ] Cart-value targeting (Woo) — কার্টে $X-এর বেশি/কম হলে দেখাও ("আর $10 কিনলে free shipping")
+
+C) Content & Layout (সবচেয়ে বড় architectural upgrade)
+[x] InnerBlocks সাপোর্ট — মোডালের ভেতরে যেকোনো Gutenberg block (image, form, video, columns...) → FREE v1.2.0
+    * DONE: contentSource attribute ('classic'|'blocks', default classic → old ব্লক অক্ষত)। save.js এখন
+      InnerBlocks.Content persist করে (+ deprecated save:()=>null যাতে পুরনো ব্লক validate হয়)। render.php
+      server-side $content একটা hidden holder-এ দেয়; view.js সেই আসল DOM node মোডালে reparent করে
+      (innerHTML নয় — তাই ভেতরের form/block scripts কাজ করে)।
+[ ] Pre-built templates: newsletter signup, coupon popup, age verification, video popup, announcement,
+    cookie notice  ← Pro
+[x] Fullscreen mode + size presets (small/medium/large/custom) → FREE v1.2.0
+[ ] Custom close icon (icon library / image upload) + close button position control
+[ ] Multi-step modal — step 1-এ Yes/No প্রশ্ন, Yes দিলে step 2-তে ফর্ম (MonsterLinks-style,
+    "conversion বাড়ায়" বলে মার্কেট করা যায়)
+[ ] Spin-to-win / gamification popup — discount wheel, scratch card (Woo সাইটে এটা একাই
+    Pro কেনার কারণ হয়)
+[ ] Countdown timer মোডালের ভেতরে — fixed deadline + evergreen (প্রতি ভিজিটরে আলাদা) দুই মোড
+[x] Display mode variants: slide-in corner popup, notification bar (top/bottom), fullscreen → FREE v1.2.0
+    (welcome mat = fullscreen mode দিয়ে কভার)
+[ ] Video popup mode — open-এ autoplay, ভিডিও শেষে auto-close  ← Pro
+
+D) Integrations
+[ ] Email marketing (subscribe-form template-এর সাথে): Mailchimp, MailerLite, Brevo, ConvertKit
+[ ] WooCommerce: exit-intent-এ discount code popup, added-to-cart modal, cart-abandonment
+[ ] WooCommerce coupon auto-apply — popup-এর বাটনে ক্লিক করলেই কুপন কার্টে বসে যাবে
+[ ] Form plugin embed: CF7, WPForms, Fluent Forms মোডালের ভেতরে (InnerBlocks এলে এমনিই হবে,
+    কিন্তু আলাদা "form popup" ফিচার হিসেবে মার্কেট করা যায়)
+[ ] Google Analytics / Meta Pixel event (open/close/CTA click)
+[ ] Webhook/Zapier — modal event-এ (open/CTA/form submit) webhook fire
+[ ] JS API + dev hooks — SmartModal.open('id') / close / event listener — ডেভেলপারদের ধরে রাখে
+
+E) Animation & Design
+[x] Full animation library (zoom, bounce, flip, slide ৪ দিক থেকে) → FREE v1.2.0 (easing পরে)
+[x] Overlay blur effect (backdrop-filter) → FREE v1.2.0
+[x] Sticky/floating trigger button (screen-এর কোণায় ভাসমান বাটন) → FREE v1.2.0
+
+F) Analytics & Optimization
+[ ] Per-modal impressions/opens/CTA-clicks কাউন্ট + admin dashboard-এ ছোট রিপোর্ট
+[ ] Conversion goal tracking — goal define করা (CTA click / form submit / নির্দিষ্ট পেজে পৌঁছানো),
+    শুধু impression গোনা না — A/B testing-এর সাথে জোড়া লাগবে
+[ ] A/B testing (দুই variant, auto split)
+
+G) Admin UX
+[ ] Central dashboard: সব modal + status (active/scheduled/expired) এক জায়গায়
+[ ] Modal duplicate/clone বাটন
+[ ] Import/export settings (JSON)
+
+=========================================================
+3) INFRASTRUCTURE (Pro লঞ্চের পূর্বশর্ত)
+=========================================================
+[ ] Licensing: Freemius নাকি নিজস্ব EDD — bPlugins-এর বাকি প্লাগইনগুলোতে যেটা ব্যবহার হয় সেটার
+    সাথে consistent থাকো; bpl-tools-এ shared upsell/Pro-badge component থাকলে reuse করো
+[ ] Feature gating pattern: PHP-তে is_premium check, JS-এ Settings sidebar-এ locked panel + "Pro"
+    badge (free ইউজার দেখবে কিন্তু ব্যবহার করতে পারবে না — best upsell UX)
+[ ] Plugin-wide settings page (এখন নেই): license key, global defaults, integration API keys
+[ ] Pro attributes free build-এ dead-weight না রাখা — conditional panel render
+
+=========================================================
+4) PRIORITY ORDER (ধাপে ধাপে)
+=========================================================
+1. Section 0-এর bug/quality fix (আধা দিনের কাজ, রিস্ক নেই)
+2. Free trigger system (click/page-load/delay) + ESC close + show-once + basic animation —
+   এতে readme-র claim সত্যি হয় আর free plugin টা competitive হয়
+3. Licensing infra + settings page (Freemius decision আগে)
+4. Pro: Display rules + advanced triggers (exit-intent, scroll, custom selector) — popup প্লাগইনে
+   এগুলোই সবচেয়ে বেশি চাওয়া ফিচার, প্রথম Pro release এটা দিয়েই হোক
+5. Pro: InnerBlocks/templates (বড় refactor, আলাদা মেজর রিলিজ)
+6. Pro: Integrations (email, WooCommerce)
+7. Pro: Analytics + A/B testing (পরে করলেও চলে)
+
+
+=========================================================
+5) COMPETITOR ANALYSIS (2026-07-21)
+=========================================================
+[নোট: এই তালিকা তৈরির সময় web search সার্ভার down ছিল, তাই লাইভ যাচাই করা যায়নি।
+ নিচের তথ্য domain knowledge-ভিত্তিক (এই প্লাগইনগুলো পরিণত ও সুপরিচিত)। exact pricing
+ আর একদম-নতুন ফিচার মার্কেটিং কপি লেখার আগে official সাইটে verify করে নিও।]
+
+--- আমাদের অবস্থান / DIFFERENTIATOR (এটাই মূল অস্ত্র) ---
+Smart Modal-এর ইউনিক অ্যাঙ্গেল: NATIVE GUTENBERG BLOCK + InnerBlocks — মোডালের ভেতরে
+যেকোনো WordPress block (image/form/video/columns/buttons...) বসানো যায়।
+  * বেশিরভাগ বড় কম্পিটিটর (OptinMonster, Poptin, Getsitecontrol) নিজস্ব SaaS builder
+    ব্যবহার করে — নতুন করে শিখতে হয়, থিম স্টাইল inherit করে না, মাসিক ফি।
+  * Elementor Popup একই "editor-inside-popup" অভিজ্ঞতা দেয়, কিন্তু Elementor Pro লাগে।
+  * আমরা: FREE + core Gutenberg + থিম/ব্লক স্টাইল inherit → এই combo-টা মার্কেটে বিরল।
+  → মার্কেটিং লাইন: "Build popups with the WordPress editor you already know — no page
+    builder, no monthly fee."
+
+--- প্রধান কম্পিটিটর ও তারা কী দিয়ে জেতে ---
+
+1) OptinMonster  (মার্কেট লিডার; SaaS + WP connector plugin; paid)
+   - Exit-Intent Technology (তাদের সিগনেচার), Display Rules engine (page-level targeting,
+     referrer detection, geolocation, device, cookie/onsite retargeting, follow-up campaigns)
+   - Campaign types: lightbox, floating bar, slide-in, fullscreen welcome mat, inline, gamified
+   - Gamification: Spin-a-Wheel / coupon wheel  (একাই Pro কেনার কারণ)
+   - MonsterLinks (on-click / 2-step optin), Smart Success (convert করলে আর দেখায় না)
+   - A/B testing, conversion analytics, 100+ templates, drag-drop builder
+   - Countdown: static + dynamic/evergreen; সব major email ESP integration
+   - Scheduling, page-view/inactivity/scroll triggers
+
+2) Popup Maker  (WordPress-এ সবচেয়ে জনপ্রিয় free plugin; 700k+ installs; free + paid extensions)
+   - Free: unlimited popups, triggers (click, auto/time-delay, scroll, form-submission),
+     conditions (page/post/taxonomy/user targeting), cookie control
+   - Paid: exit-intent, advanced targeting, scheduling, forms integration, analytics,
+     AJAX/asset caching, mobile-specific rules
+   - আমাদের সবচেয়ে কাছের "free WP plugin" প্রতিদ্বন্দ্বী — feature depth-এ এদের সাথে টক্কর দিতে হবে
+
+3) Convert Pro  (Brainstorm Force/Astra টিম; paid)
+   - Drag-drop editor, exit-intent, MULTI-STEP optin, A/B testing, advanced + page-level
+     + device targeting, অনেক trigger (time/scroll/inactivity/exit/after-N-pageview),
+     ESP integrations, analytics
+
+4) Poptin  (SaaS + WP; free tier আছে)
+   - Exit-intent, drag-drop, autoresponder (নিজস্ব email পাঠায়), triggers (exit/time/scroll/
+     click/after-N-pages), advanced targeting, A/B testing, analytics, gamified popups,
+     Zapier + 40+ integration
+
+5) Getsitecontrol  (SaaS widgets)
+   - Popups/bars/forms/surveys, targeting, A/B, analytics, integrations, survey/quiz widgets
+
+6) Hustle — WPMU DEV  (free + pro)
+   - Popups/slide-ins/embeds/social-share bars, targeting conditions, A/B (pro), integrations
+
+7) Icegram Engage  (free + pro)
+   - Popups/action-bars/messengers/toast, targeting, A/B, integrations, campaign types
+
+8) Elementor Popup Builder  (Elementor Pro-র অংশ)
+   - পুরো Elementor editor দিয়ে popup ডিজাইন (আমাদের InnerBlocks এর সরাসরি সমতুল্য),
+     triggers + advanced display/targeting conditions
+
+9) Thrive Leads / Bloom / Brave / Ninja Popups / Popup Builder(Sygnoos)
+   - conversion-focused optins, A/B testing, SmartLinks, targeting, templates
+
+--- FEATURE GAP: যেখানে সবাই আছে কিন্তু আমরা এখনো নেই ---
+(⚑ = কম্পিটিটরদের মধ্যে সবচেয়ে বেশি চাওয়া / high-impact)
+
+=========================================================
+   কম্পিটিটর ফিচার — এইগুলা আমাদের অ্যাড করতে হবে
+=========================================================
+[ ] ⚑ Pre-built TEMPLATE library (newsletter, coupon, age-gate, cookie, announcement,
+    welcome mat, video) — নতুন ইউজার এক-ক্লিকে শুরু করে; সবার আছে, আমাদের নেই
+[ ] ⚑ Gamification: Spin-a-Wheel / coupon wheel / scratch card (OptinMonster/Poptin-এর
+    সবচেয়ে বড় selling point; Woo সাইটে একাই Pro কেনায়)
+[ ] ⚑ A/B testing (দুই variant auto-split) + per-modal analytics dashboard
+    (impressions/opens/CTA-clicks/conversion) — এটা ছাড়া "pro" দাবি দুর্বল
+[ ] ⚑ Email ESP integrations (Mailchimp, MailerLite, Brevo, ConvertKit) + built-in
+    subscribe form + autoresponder — optin market-এ ঢুকতে বাধ্যতামূলক
+[ ] ⚑ Server-side page/post targeting (include/exclude by ID, post type, category/tag,
+    homepage/archive) — আমাদের এখন শুধু client-side; Popup Maker free-তেও আছে
+[ ] Multi-step modal (Yes/No → form) — MonsterLinks/Convert Pro-স্টাইল, conversion বাড়ায়
+[ ] On-click / 2-step optin link (MonsterLinks সমতুল্য — টেক্সট লিঙ্কে ক্লিকে popup)
+[ ] Onsite retargeting / follow-up campaign (যে dismiss করেছে তাকে ভিন্ন popup)
+[ ] Geolocation / country targeting (GeoIP)
+[ ] User-role / logged-in-out targeting (server-side)
+[ ] WooCommerce: cart-value rule, added-to-cart popup, coupon auto-apply, cart-abandonment
+[ ] Countdown timer মোডালের ভেতরে — evergreen (per-visitor) + fixed deadline
+[ ] Zapier / Webhook + JS API (SmartModal.open('id'), events) — ডেভেলপার ও power-user ধরে
+[ ] Analytics/Pixel events (GA4 / Meta Pixel) — open/close/CTA fire
+[ ] Full drag-drop/template preview UX + more design polish (backdrop patterns, easing)
+
+--- PRIORITY (কম্পিটিটরের বিপরীতে দ্রুত জিততে) ---
+1. Templates library (দ্রুত, বিশাল adoption impact, code-only)
+2. Server-side page/post + user targeting (Popup Maker free-র সাথে parity)
+3. Email integration + subscribe form (optin market entry)
+4. A/B testing + analytics (Pro credibility)
+5. Gamification spin-to-win (Woo upsell — একক সবচেয়ে বড় Pro selling point)

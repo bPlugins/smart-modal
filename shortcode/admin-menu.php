@@ -51,9 +51,13 @@ class BPSMB_Admin_Menu{
 	}
 
 	public function onAddShortcode( $atts ) {
-        $post_id = $atts['id'];
+        $atts = shortcode_atts( [ 'id' => 0 ], $atts, 'bpsmb-smart-modal' );
+        $post_id = absint( $atts['id'] );
+        if ( !$post_id ) {
+            return '';
+        }
         $post = get_post( $post_id );
-        if ( !$post ) {
+        if ( !$post || $this->post_type !== $post->post_type ) {
             return '';
         }
         if ( post_password_required( $post ) ) {
@@ -81,22 +85,34 @@ class BPSMB_Admin_Menu{
 	
     public function displayContent( $post ){
         $blocks = parse_blocks( $post->post_content );
-        return render_block( $blocks[0] );
+        $output = '';
+        foreach ( $blocks as $block ) {
+            if ( ! empty( $block['blockName'] ) ) {
+                $output .= render_block( $block );
+            }
+        }
+        return $output;
     }
 
 	function manageLPBPostsColumns( $defaults ) {
 		unset( $defaults['date'] );
-		$defaults['shortcode'] = 'ShortCode';
-		$defaults['date'] = 'Date';
+		$defaults['shortcode'] = esc_html__( 'Shortcode', 'smart-modal' );
+		$defaults['date'] = esc_html__( 'Date', 'smart-modal' );
 		return $defaults;
 	}
 
 	function manageBSBPostsCustomColumns( $column_name, $post_ID ) {
 		if ( $column_name == 'shortcode' ) {
-			echo "<div class='bpsmbFrontShortcode' id='bpsmbFrontShortcode-$post_ID'>
-				<input value='[bpsmb-smart-modal id=$post_ID]' onclick='bsbHandleShortcode( $post_ID )'>
-				<span class='tooltip'>Copy To Clipboard</span>
-			</div>";
+			$post_ID = (int) $post_ID;
+			printf(
+				'<div class="bpsmbFrontShortcode" id="bpsmbFrontShortcode-%1$d">
+					<input readonly value="%2$s" onclick="bsbHandleShortcode(%1$d)">
+					<span class="tooltip">%3$s</span>
+				</div>',
+				$post_ID,
+				esc_attr( "[bpsmb-smart-modal id=$post_ID]" ),
+				esc_html__( 'Copy To Clipboard', 'smart-modal' )
+			);
 		}
 	}
 
