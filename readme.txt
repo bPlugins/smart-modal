@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: modal, popup, content, lightbox, block
 Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -19,17 +19,18 @@ Smart Modal is an ideal tool for highlighting unique content, quickly sharing li
 
 
 ### Smart Modal Features
-- **Effortless Integration**: Add modals directly from the Gutenberg editor.
-- **Any Blocks Inside (InnerBlocks)**: Switch the modal content to the block editor and drop in any Gutenberg block — images, forms, videos, columns, buttons and more.
-- **Advanced Trigger Options**: Open modals on click, page load, time delay, scroll depth, exit-intent, inactivity, when an element scrolls into view, when any element on the page is clicked, after N page views, or after a set time on site.
-- **Display Rules & Targeting**: Device visibility (desktop/tablet/mobile), new vs returning visitor, frequency capping, URL-parameter targeting, and campaign scheduling (start/end).
-- **Display Modes**: Centered modal, slide-in corner popup, top/bottom notification bar, or fullscreen — plus size presets and overlay blur.
-- **Rich Animations**: Fade, slide (4 directions), zoom, bounce, and flip entrance animations with duration control.
-- **Customizable Settings**: Easily modify modal appearance and behavior through the block settings sidebar.
-- **Flexible Trigger Element**: Use a button, a text link, or an image to open the modal, with optional icon — or pin a floating trigger button to any screen corner.
-- **Responsive Design**: Ensures your modals look great on all devices, with responsive width and max-height control.
-- **Accessible**: Keyboard (ESC) close, focus handling, and ARIA dialog attributes built in.
-- **Unlimited Use**: Reuse the block as many times as needed on your website.
+- **Built for Gutenberg**: Design beautiful popups right in the block editor — no code, no page reloads, no extra tools.
+- **Any Block, Inside a Popup**: Flip the content to the block editor and drop in anything — images, forms, videos, columns, buttons and beyond.
+- **Triggers That Convert**: Fire modals on click, page load, time delay, scroll depth, exit-intent, inactivity, element-in-view, any element click, page-view count, or time on site.
+- **Show It to the Right People**: Target by device, new vs returning visitors, URL parameters and schedules — with frequency capping so you never annoy anyone.
+- **More Than a Modal**: Choose a centered modal, a slide-in corner popup, a top/bottom notification bar, or a fullscreen takeover — with size presets and overlay blur.
+- **Motion That Pops**: Fade, slide from any direction, zoom, bounce, and flip entrance animations with full duration control.
+- **Style Without Limits**: Fine-tune every detail from the block sidebar, add per-block Custom CSS, and auto-close with an optional countdown.
+- **Open It Your Way**: Trigger from a button, text link, or image with an optional icon — or pin a floating launcher to any screen corner.
+- **Flawless on Every Screen**: Fully responsive width and max-height with smooth scrolling on mobile, tablet, and desktop.
+- **Accessible by Default**: ESC-to-close, smart focus handling, and ARIA dialog attributes built right in.
+- **A Dashboard You'll Actually Use**: A modern admin hub with step-by-step guides (Gutenberg, Shortcode, Elementor, PHP), live demos, changelog, and one-click docs & support.
+- **Use It Everywhere**: Reuse modals as many times as you like, on any post, page, or template — completely unlimited.
 
 
 = How to use Smart Modal =
@@ -125,6 +126,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.3.0 - 23 July, 2026 =
+* New: Modern admin dashboard — a Welcome page with a getting-started guide (Gutenberg, Shortcode, Elementor, PHP), live demos, and changelog.
+* New: One-click access to documentation and support from the dashboard.
+* New: "Go Pro!" and "Dashboard" quick links on the Plugins page, plus Docs & Demos row links.
+
 = 1.2.0 - 21 July, 2026 =
 * New: InnerBlocks support — set modal content to "Block Editor" and add any Gutenberg blocks (images, forms, videos, columns…) inside the popup.
 * New: Advanced triggers — scroll depth, exit-intent, inactivity, element-in-view, click any element (custom selector), after N page views, and time on site.
@@ -169,6 +175,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.3.0 - 23 July, 2026 =
+* Adds a modern admin dashboard with a getting-started guide, demos, and quick links to docs & support.
 
 = 1.2.0 - 21 July, 2026 =
 * Adds InnerBlocks content, advanced triggers, targeting/display rules, new display modes and animations. Existing modals are unaffected.

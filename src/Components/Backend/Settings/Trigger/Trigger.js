@@ -11,7 +11,7 @@ const Trigger = ({ attributes, updateObject, updateObj }) => {
 	return <>
 		<PanelBody className='bPlPanelBody bpsmbPanelBody' title={__('Trigger', 'smart-modal')} initialOpen={true}>
 
-			<SelectControl label={__('Open Modal', 'smart-modal')} labelPosition='side' value={trigger?.type} options={triggerTypeOpt} onChange={val => updateObject('trigger', 'type', val)} />
+			<SelectControl label={__('Open Modal', 'smart-modal')} labelPosition='side' value={trigger?.type} options={triggerTypeOpt} onChange={val => updateObject('trigger', 'type', val)} help={__('Controls WHEN the modal opens. Choose an automatic type (Page Load, Time Delay, Scroll, etc.) if you want it to open without a click — Display Rules below only filter WHO sees it, they never open the modal by themselves.', 'smart-modal')} />
 
 			{'delay' === trigger?.type && <RangeControl label={__('Delay (seconds)', 'smart-modal')} value={trigger?.delay} onChange={val => updateObject('trigger', 'delay', val)} min={1} max={60} />}
 
@@ -29,11 +29,11 @@ const Trigger = ({ attributes, updateObject, updateObj }) => {
 
 			{'exit' === trigger?.type && <p className='bpsmbHelp'>{__('The modal opens when the visitor moves the mouse to leave through the top of the page (desktop).', 'smart-modal')}</p>}
 
-			{'click' !== trigger?.type && <ToggleControl className='mb20' label={__('Show only once per session', 'smart-modal')} checked={trigger?.showOnce} onChange={val => updateObject('trigger', 'showOnce', val)} />}
+			{'click' !== trigger?.type && <ToggleControl className='mb20' label={__('Show only once per session', 'smart-modal')} help={__('Applies to automatic triggers only. Shows once per browser tab session; closing the tab resets it. Manual clicks and #hash links always open.', 'smart-modal')} checked={trigger?.showOnce} onChange={val => updateObject('trigger', 'showOnce', val)} />}
 
 			{'click' !== trigger?.type && <ToggleControl className='mb20' label={__('Hide trigger element', 'smart-modal')} help={__('Hide the button/link/image — modal will only open automatically.', 'smart-modal')} checked={trigger?.hideTriggerEl} onChange={val => updateObject('trigger', 'hideTriggerEl', val)} />}
 
-			<TextControl label={__('URL Hash ID', 'smart-modal')} help={__('Optional. e.g. "offer" will open this modal when the page URL contains #offer', 'smart-modal')} value={trigger?.hashId} onChange={val => updateObject('trigger', 'hashId', val)} />
+			<TextControl label={__('URL Hash ID', 'smart-modal')} help={__('Optional deep-link. e.g. "offer" opens this modal when the URL ends with #offer (the hash, not a ?query). This is different from the URL Parameter rule below.', 'smart-modal')} value={trigger?.hashId} onChange={val => updateObject('trigger', 'hashId', val)} />
 
 		</PanelBody>
 
@@ -90,18 +90,29 @@ const Trigger = ({ attributes, updateObject, updateObj }) => {
 
 			<SelectControl label={__('Visitor', 'smart-modal')} labelPosition='side' value={displayRules?.visitor || 'all'} options={visitorOpt} onChange={val => updateObject('displayRules', 'visitor', val)} />
 
-			<ToggleControl className='mb20' label={__('Limit how often it shows', 'smart-modal')} checked={!!displayRules?.capEnable} onChange={val => updateObject('displayRules', 'capEnable', val)} />
+			<ToggleControl className='mb20' label={__('Limit how often it shows', 'smart-modal')} help={__('Frequency cap. Counts how many times each visitor has seen the modal and pauses it after the limit. Stored in the browser — clearing site data or using a new browser resets the count.', 'smart-modal')} checked={!!displayRules?.capEnable} onChange={val => updateObject('displayRules', 'capEnable', val)} />
 
 			{displayRules?.capEnable && <>
 				<RangeControl label={__('Max times to show', 'smart-modal')} value={displayRules?.capCount ?? 1} onChange={val => updateObject('displayRules', 'capCount', val)} min={1} max={20} />
 				<RangeControl label={__('Then pause for (days)', 'smart-modal')} value={displayRules?.capDays ?? 7} onChange={val => updateObject('displayRules', 'capDays', val)} min={1} max={365} />
 			</>}
 
-			<TextControl label={__('URL Parameter', 'smart-modal')} help={__('e.g. utm_source or utm_source=facebook', 'smart-modal')} value={displayRules?.urlParam || ''} onChange={val => updateObject('displayRules', 'urlParam', val)} />
+			<TextControl label={__('URL Parameter', 'smart-modal')} help={
+				<span className='bpsmbUrlParamHelp'>
+					{__('Works together with “Open Modal” above — that decides WHEN the modal opens, this only decides WHO gets to see it. So keep an automatic Open Modal type (Page Load, Time Delay, Scroll…); this box never opens the modal on its own.', 'smart-modal')}
+					<br /><br />
+					<strong>{__('Matches against the URL query string (the ?key=value part). Values that work:', 'smart-modal')}</strong>
+					<br />• {__('Empty — show to everyone (no filter).', 'smart-modal')}
+					<br />• <code>utm_source</code> — {__('show only if this parameter exists, any value.', 'smart-modal')}
+					<br />• <code>utm_source=facebook</code> — {__('show only when the value is exactly “facebook”.', 'smart-modal')}
+					<br /><br />
+					{__('Note: this reads the ?query string, not the #hash (that is the separate “URL Hash ID” field).', 'smart-modal')}
+				</span>
+			} value={displayRules?.urlParam || ''} onChange={val => updateObject('displayRules', 'urlParam', val)} />
 
 			{displayRules?.urlParam && <SelectControl label={__('When matched', 'smart-modal')} labelPosition='side' value={displayRules?.urlParamMode || 'show'} options={urlParamModeOpt} onChange={val => updateObject('displayRules', 'urlParamMode', val)} />}
 
-			<ToggleControl className='mb20' label={__('Schedule (campaign window)', 'smart-modal')} checked={!!schedule.enable} onChange={val => updateObject('displayRules', 'schedule', { ...schedule, enable: val })} />
+			<ToggleControl className='mb20' label={__('Schedule (campaign window)', 'smart-modal')} help={__('Only show the modal between a start and end time. Must be toggled ON for the dates to take effect. Times use the visitor’s local browser time, not server time.', 'smart-modal')} checked={!!schedule.enable} onChange={val => updateObject('displayRules', 'schedule', { ...schedule, enable: val })} />
 
 			{schedule.enable && <>
 				<TextControl type='datetime-local' label={__('Start', 'smart-modal')} value={schedule.start || ''} onChange={val => updateObject('displayRules', 'schedule', { ...schedule, start: val })} />

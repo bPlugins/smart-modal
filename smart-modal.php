@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Smart Modal
  * Description: Modal builder block. Create popup/modal easily.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -12,6 +12,35 @@
 
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
+
+/**
+ * Freemius (Lite) bootstrap.
+ */
+if ( !function_exists( 'bpsmb_fs' ) ) {
+	function bpsmb_fs() {
+		global $bpsmb_fs;
+
+		if ( !isset( $bpsmb_fs ) ) {
+			require_once dirname( __FILE__ ) . '/vendor/freemius-lite/start.php';
+
+			$bpsmb_fs = fs_lite_dynamic_init( [
+				'id'         => '35199',
+				'slug'       => 'smart-modal',
+				'type'       => 'plugin',
+				'public_key' => 'pk_3ed3e27c148a113d40ea2716cde79',
+				'is_premium' => false,
+				'menu'       => [
+					'slug'       => 'edit.php?post_type=bpsmb',
+					'first-path' => 'edit.php?post_type=bpsmb&page=smart-modal#/pricing',
+					'support'    => false,
+				],
+			] );
+		}
+		return $bpsmb_fs;
+	}
+	bpsmb_fs();
+	do_action( 'bpsmb_fs_loaded' );
+}
 
 
 class BPSMB_Smart_Modal {
@@ -24,6 +53,8 @@ class BPSMB_Smart_Modal {
 
 		add_action( 'init', [ $this, 'onInit' ] );
 		add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
+		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ $this, 'pluginActionLinks' ] );
+		add_filter( 'plugin_row_meta', [ $this, 'pluginRowMeta' ], 10, 2 );
 	}
 
 	public static function get_instance(){
@@ -37,7 +68,7 @@ class BPSMB_Smart_Modal {
 	
 	public function defined_constants() {
 		$host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-		define( 'BPSMB_VERSION', 'localhost' === $host ? (string) time() : '1.2.0' );
+		define( 'BPSMB_VERSION', 'localhost' === $host ? (string) time() : '1.3.0' );
 		define( 'BPSMB_DIR_URL', plugin_dir_url(__FILE__) );
 		define( 'BPSMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	}
@@ -45,7 +76,27 @@ class BPSMB_Smart_Modal {
 	public function load_classes() {
 		require_once plugin_dir_path(__FILE__) . '/shortcode/admin-menu.php';
 		new BPSMB_SModal\BPSMB_Admin_Menu();
+
+		require_once plugin_dir_path(__FILE__) . '/includes/admin-menu.php';
+		new BPSMB_SModal\BPSMB_Dashboard();
 	 }
+
+	public function pluginActionLinks( $links ) {
+		$dashboard = admin_url( 'edit.php?post_type=bpsmb&page=smart-modal' );
+
+		$links['go_pro']   = sprintf( '<a href="%s" style="color:#0B81EE;font-weight:bold" target="_blank">%s</a>', 'https://bplugins.com/products/smart-modal/pricing', esc_html__( 'Go Pro!', 'smart-modal' ) );
+		$links['dashboard'] = sprintf( '<a href="%s" style="color:#0B81EE;font-weight:bold">%s</a>', esc_url( $dashboard ), esc_html__( 'Dashboard', 'smart-modal' ) );
+
+		return $links;
+	}
+
+	public function pluginRowMeta( $links, $file ) {
+		if ( plugin_basename( __FILE__ ) === $file ) {
+			$links[] = sprintf( '<a href="https://bplugins.com/docs/smart-modal/" target="_blank">%s</a>', esc_html__( 'Docs & FAQs', 'smart-modal' ) );
+			$links[] = sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'edit.php?post_type=bpsmb&page=smart-modal#/demos' ) ), esc_html__( 'Demos', 'smart-modal' ) );
+		}
+		return $links;
+	}
 
 	 public function adminEnqueueScripts($hook)
 	 {

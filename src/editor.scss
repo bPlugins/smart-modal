@@ -16,11 +16,44 @@ $primaryColor: #4527a4;
 	color: #757575;
 }
 
-.bpsmbPanelBody {
+// Rich help text under the URL Parameter control (examples with inline code).
+.bpsmbUrlParamHelp {
+	code {
+		padding: 1px 4px;
+		border-radius: 3px;
+		background: #f0f0f0;
+		font-size: 11px;
+		color: #1e1e1e;
+	}
+}
 
+// Utility spacing for inspector controls (ToggleControl etc.).
+// bpl-tools zeroes every base-control margin with
+// `.bPlPanelBody .components-base-control { margin-bottom: 0 !important }`
+// (specificity 0,2,0 + !important). To restore the gap we need a higher-
+// specificity !important rule: panel scope + doubled class = 0,3,0.
+.bpsmbPanelBody .mb20.mb20 {
+	margin-bottom: 20px !important;
+}
+
+// --- Uniform field spacing across the General / Style / Trigger tabs ---
+// bpl-tools force-zeroes every base-control bottom margin inside .bPlPanelBody
+// (0,2,0 !important). Restore a consistent gap below each field, but only on
+// TOP-LEVEL controls (child combinator `>`) so the nested inputs inside
+// BoxControl / BorderBoxControl stay untouched. Doubling the panel scope
+// (.bPlPanelBody.bpsmbPanelBody = 0,2,0) lifts the rule to 0,3,0 so it wins.
+.bPlPanelBody.bpsmbPanelBody {
+
+	> .components-base-control,
+	> .components-box-control,
+	> .components-border-box-control,
+	> .components-grid {
+		margin-bottom: 20px !important;
+	}
+
+	// A little breathing room above the grouped / composite controls.
 	.components-grid,
 	.components-border-box-control {
-		margin-bottom: 20px;
 		margin-top: 10px;
 	}
 

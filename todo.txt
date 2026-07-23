@@ -300,3 +300,8 @@ Smart Modal-এর ইউনিক অ্যাঙ্গেল: NATIVE GUTENBERG
 3. Email integration + subscribe form (optin market entry)
 4. A/B testing + analytics (Pro credibility)
 5. Gamification spin-to-win (Woo upsell — একক সবচেয়ে বড় Pro selling point)
+
+
+Server side problem
+=> Display Rules -> Limit how often it shows
+=> 
