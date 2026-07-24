@@ -138,7 +138,22 @@
 				"show": true,
 				"size": 20,
 				"color": "#1e3a8a",
-				"hColor": "#1d4ed8"
+				"hColor": "#1d4ed8",
+				"position": "tr",
+				"outside": false,
+				"source": "default",
+				"image": {}
+			}
+		},
+		"countdown": {
+			"type": "object",
+			"default": {
+				"enable": false,
+				"mode": "evergreen",
+				"datetime": "",
+				"minutes": 10,
+				"endText": "This offer has expired.",
+				"closeOnEnd": false
 			}
 		},
 		"title": {
@@ -163,6 +178,7 @@
 			"type": "object",
 			"default": {
 				"type": "click",
+				"combine": [],
 				"delay": 3,
 				"showOnce": false,
 				"hideTriggerEl": false,
@@ -218,6 +234,30 @@
 				"overlayBlur": 0,
 				"floatEnable": false,
 				"floatPosition": "br"
+			}
+		},
+		"targeting": {
+			"type": "object",
+			"default": {
+				"autoDisplay": false,
+				"location": {
+					"match": "include",
+					"rules": {
+						"entireSite": false,
+						"frontPage": false,
+						"blogPage": false,
+						"allPosts": false,
+						"allPages": false,
+						"search": false,
+						"notFound": false,
+						"postTypes": [],
+						"ids": ""
+					}
+				},
+				"users": {
+					"status": "all",
+					"roles": []
+				}
 			}
 		}
 	},

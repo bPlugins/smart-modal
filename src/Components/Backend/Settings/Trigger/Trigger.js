@@ -1,12 +1,23 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, ToggleControl, SelectControl, RangeControl, TextControl } from '@wordpress/components';
-import { CustomCodeEditor, Label } from '../../../../../../bpl-tools/Components';
-import { triggerTypeOpt, animationTypeOpt, modalPositionOpt, visitorOpt, urlParamModeOpt, displayModeOpt, cornerOpt, barPositionOpt, sizePresetOpt } from '../../../../utils/options';
+import { PanelBody, ToggleControl, SelectControl, RangeControl, TextControl, CheckboxControl } from '@wordpress/components';
+import { CustomCodeEditor, Label, Notice as ProNotice, InlineDetailMediaUpload } from '../../../../../../bpl-tools/Components';
+import { triggerTypeOpt, animationTypeOpt, modalPositionOpt, visitorOpt, urlParamModeOpt, displayModeOpt, cornerOpt, barPositionOpt, sizePresetOpt, closePositionOpt, closeSourceOpt, countdownModeOpt } from '../../../../utils/options';
+import Targeting from '../Targeting/Targeting';
 
-const Trigger = ({ attributes, updateObject, updateObj }) => {
-	const { trigger, advanced, modal, content, displayRules = {}, layout = {} } = attributes;
+const Trigger = ({ attributes, setAttributes, updateObject, updateObj, premiumProps = {} }) => {
+	const { trigger, advanced, modal, content, displayRules = {}, layout = {}, closeIcon = {}, countdown = {} } = attributes;
 	const devices = displayRules?.devices || {};
 	const schedule = displayRules?.schedule || {};
+
+	const { isPremium = false } = premiumProps;
+
+	// Multiple-trigger (OR) options: every automatic type except the primary one.
+	const primaryTrigger = trigger?.type || 'click';
+	const combined = trigger?.combine || [];
+	const combineOpts = triggerTypeOpt.filter(o => 'click' !== o.value && o.value !== primaryTrigger);
+	const toggleCombine = val => updateObject('trigger', 'combine', combined.includes(val) ? combined.filter(v => v !== val) : [...combined, val]);
+
+	const proTag = <span className='labelPro'>{__('Pro', 'smart-modal')}</span>;
 
 	return <>
 		<PanelBody className='bPlPanelBody bpsmbPanelBody' title={__('Trigger', 'smart-modal')} initialOpen={true}>
@@ -35,6 +46,14 @@ const Trigger = ({ attributes, updateObject, updateObj }) => {
 
 			<TextControl label={__('URL Hash ID', 'smart-modal')} help={__('Optional deep-link. e.g. "offer" opens this modal when the URL ends with #offer (the hash, not a ?query). This is different from the URL Parameter rule below.', 'smart-modal')} value={trigger?.hashId} onChange={val => updateObject('trigger', 'hashId', val)} />
 
+			<Label className='mb5'>{isPremium ? __('Also open on (combine — OR)', 'smart-modal') : <>{__('Combine multiple triggers', 'smart-modal')} {proTag}</>}</Label>
+			{isPremium
+				? <>
+					<p className='bpsmbHelp'>{__('The modal opens as soon as ANY selected trigger fires (in addition to the primary one above).', 'smart-modal')}</p>
+					{combineOpts.map(o => <CheckboxControl key={o.value} label={o.label} checked={combined.includes(o.value)} onChange={() => toggleCombine(o.value)} />)}
+				</>
+				: <ProNotice status='premium' isIcon>{__('Combine several triggers with OR logic (e.g. exit-intent OR 60% scroll) in the Pro version.', 'smart-modal')}</ProNotice>}
+
 		</PanelBody>
 
 		<PanelBody className='bPlPanelBody bpsmbPanelBody' title={__('Animation & Position', 'smart-modal')} initialOpen={false}>
@@ -49,7 +68,19 @@ const Trigger = ({ attributes, updateObject, updateObj }) => {
 
 		<PanelBody className='bPlPanelBody bpsmbPanelBody' title={__('Close Behavior', 'smart-modal')} initialOpen={false}>
 
-			<ToggleControl className='mb20' label={__('Show close icon', 'smart-modal')} checked={attributes?.closeIcon?.show} onChange={val => updateObject('closeIcon', 'show', val)} />
+			<ToggleControl className='mb20' label={__('Show close icon', 'smart-modal')} checked={closeIcon?.show} onChange={val => updateObject('closeIcon', 'show', val)} />
+
+			{false !== closeIcon?.show && <>
+				<Label className='mb5'>{isPremium ? __('Close icon — position & style', 'smart-modal') : <>{__('Custom close icon & position', 'smart-modal')} {proTag}</>}</Label>
+				{isPremium
+					? <>
+						<SelectControl label={__('Position', 'smart-modal')} labelPosition='side' value={closeIcon?.position || 'tr'} options={closePositionOpt} onChange={val => updateObject('closeIcon', 'position', val)} />
+						<ToggleControl className='mb20' label={__('Place just outside the modal', 'smart-modal')} checked={!!closeIcon?.outside} onChange={val => updateObject('closeIcon', 'outside', val)} />
+						<SelectControl label={__('Icon source', 'smart-modal')} labelPosition='side' value={closeIcon?.source || 'default'} options={closeSourceOpt} onChange={val => updateObject('closeIcon', 'source', val)} />
+						{'image' === closeIcon?.source && <InlineDetailMediaUpload className='mb20' label={__('Close image', 'smart-modal')} value={closeIcon?.image} onChange={val => updateObject('closeIcon', 'image', val)} />}
+					</>
+					: <ProNotice status='premium' isIcon>{__('Move the close icon to any corner (or outside the box) and use your own image in the Pro version.', 'smart-modal')}</ProNotice>}
+			</>}
 
 			<ToggleControl className='mb20' label={__('Close on overlay click', 'smart-modal')} checked={advanced?.closeOnOverlay} onChange={val => updateObject('advanced', 'closeOnOverlay', val)} />
 
@@ -120,6 +151,28 @@ const Trigger = ({ attributes, updateObject, updateObj }) => {
 			</>}
 
 		</PanelBody>
+
+		<PanelBody className='bPlPanelBody bpsmbPanelBody' title={<>{__('Countdown Timer', 'smart-modal')} {!isPremium && proTag}</>} initialOpen={false}>
+			{isPremium
+				? <>
+					<ToggleControl className='mb20' label={__('Show countdown timer inside the modal', 'smart-modal')} checked={!!countdown?.enable} onChange={val => updateObject('countdown', 'enable', val)} />
+
+					{countdown?.enable && <>
+						<SelectControl label={__('Mode', 'smart-modal')} labelPosition='side' value={countdown?.mode || 'evergreen'} options={countdownModeOpt} onChange={val => updateObject('countdown', 'mode', val)} />
+
+						{'fixed' === (countdown?.mode || 'evergreen')
+							? <TextControl type='datetime-local' label={__('Deadline', 'smart-modal')} help={__('Everyone sees the same end time.', 'smart-modal')} value={countdown?.datetime || ''} onChange={val => updateObject('countdown', 'datetime', val)} />
+							: <RangeControl label={__('Minutes per visitor', 'smart-modal')} help={__('A personal timer that starts on each visitor\'s first view.', 'smart-modal')} value={countdown?.minutes ?? 10} onChange={val => updateObject('countdown', 'minutes', val)} min={1} max={1440} />}
+
+						<TextControl label={__('Expired message', 'smart-modal')} value={countdown?.endText || ''} onChange={val => updateObject('countdown', 'endText', val)} />
+
+						<ToggleControl className='mb20' label={__('Close modal when the timer ends', 'smart-modal')} checked={!!countdown?.closeOnEnd} onChange={val => updateObject('countdown', 'closeOnEnd', val)} />
+					</>}
+				</>
+				: <ProNotice status='premium' isIcon>{__('Add an urgency countdown — fixed deadline or an evergreen per-visitor timer — inside the modal in the Pro version.', 'smart-modal')}</ProNotice>}
+		</PanelBody>
+
+		<Targeting attributes={attributes} setAttributes={setAttributes} premiumProps={premiumProps} />
 
 		<PanelBody className='bPlPanelBody bpsmbPanelBody' title={__('Advanced', 'smart-modal')} initialOpen={false}>
 

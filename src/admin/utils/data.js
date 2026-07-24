@@ -247,15 +247,8 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogsLimit: 5,
 	changelogsReadMoreLabel: 'View More Changelogs',
 	proFeatures: [
-		'Advanced Triggers: Exit-intent, scroll depth, inactivity, element-in-view, click any element, and after N page views.',
-		'Display Rules & Targeting: Show popups by device, new vs returning visitor, URL parameters, and campaign schedule.',
-		'Frequency Capping: Control how often a popup shows per visitor or session.',
-		'Display Modes: Slide-in corner popups, notification bars, and fullscreen overlays.',
-		'Animation Library: Slide (4 directions), zoom, bounce, and flip transitions.',
-		'Floating Trigger Button: Pin a launcher button to any screen corner.',
-		'Overlay Blur & Size Presets: Fine-tune the modal look with blur backgrounds and preset sizes.',
-		'Auto-close & Countdown: Automatically dismiss popups with an optional countdown timer.',
-		'Custom CSS: Add per-modal custom CSS for pixel-perfect control.',
-		'Priority Support: Get faster help from the bPlugins team.',
+		'Site-wide Auto-Display: Show popups automatically across your whole site — no shortcode or block placement needed.',
+		'Page & Post Targeting: Include or exclude specific pages, posts, post types, categories, tags, and archives.',
+		'User Targeting: Show or hide popups by login status (logged-in / logged-out) and by specific user roles.',
 	],
 });

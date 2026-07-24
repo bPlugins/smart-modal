@@ -15,6 +15,23 @@ if ( isset( $attributes['advanced']['customCSS'] ) ) {
     $css = preg_replace( '/@import\b|expression\s*\(|javascript\s*:/i', '', $css );
     $attributes['advanced']['customCSS'] = $css;
 }
+// Pro-only settings are ignored in the free build so they can never take effect
+// there. Existing free features are untouched. In the premium build nothing is
+// clamped (bpsmb_is_premium() is true).
+if ( ! ( function_exists( 'bpsmb_is_premium' ) && bpsmb_is_premium() ) ) {
+    if ( isset( $attributes['trigger'] ) && is_array( $attributes['trigger'] ) ) {
+        $attributes['trigger']['combine'] = [];
+    }
+    if ( isset( $attributes['closeIcon'] ) && is_array( $attributes['closeIcon'] ) ) {
+        $attributes['closeIcon']['position'] = 'tr';
+        $attributes['closeIcon']['outside']  = false;
+        $attributes['closeIcon']['source']   = 'default';
+    }
+    if ( isset( $attributes['countdown'] ) && is_array( $attributes['countdown'] ) ) {
+        $attributes['countdown']['enable'] = false;
+    }
+}
+
 $content_source = isset( $attributes['contentSource'] ) ? $attributes['contentSource'] : 'classic';
 ?>
 <div

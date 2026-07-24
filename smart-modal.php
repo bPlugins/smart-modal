@@ -53,6 +53,7 @@ class BPSMB_Smart_Modal {
 
 		add_action( 'init', [ $this, 'onInit' ] );
 		add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
+		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueBlockEditorAssets' ] );
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ $this, 'pluginActionLinks' ] );
 		add_filter( 'plugin_row_meta', [ $this, 'pluginRowMeta' ], 10, 2 );
 	}
@@ -105,6 +106,16 @@ class BPSMB_Smart_Modal {
 			 wp_enqueue_script('bpsmbAdmin', BPSMB_DIR_URL . 'assets/js/admin.js', ['wp-i18n'], BPSMB_VERSION, true);
 		 }
 	 }
+
+	/**
+	 * Expose the premium flag to the block editor. Always false in the free
+	 * build, so Pro-only controls (Page & User Targeting, countdown, combined
+	 * triggers, custom close icon) render as a locked upsell. Mirrors the pro
+	 * build's `bpsmbpipecheck` global.
+	 */
+	public function enqueueBlockEditorAssets() {
+		wp_add_inline_script( 'bpsmb-smart-modal-block-editor-script', 'const bpsmbpipecheck=false;', 'before' );
+	}
 
 	public function onInit(){
 		register_block_type( __DIR__ . '/build' );

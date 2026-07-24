@@ -16,7 +16,9 @@ module.exports = {
 	],
 	globals: {
 		wp: 'readonly',
-		jQuery: 'readonly'
+		jQuery: 'readonly',
+		bpsmbpipecheck: 'readonly',
+		bpsmbEditorData: 'readonly'
 	},
 	parserOptions: {
 		ecmaFeatures: {

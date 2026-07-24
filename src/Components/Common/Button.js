@@ -33,11 +33,18 @@ const Button = ({ attributes, EleId, innerContent = null, isEditor = false, edit
 	}
 
 	// Auto triggers (page load, delay, scroll, exit-intent, inactivity, in-view,
-	// custom selector, page-view count, time-on-site). Disabled in the editor so
-	// authoring never opens the modal unexpectedly.
+	// custom selector, page-view count, time-on-site). Pro: `trigger.combine` adds
+	// extra trigger types so ANY of them (OR logic) opens the modal. Disabled in
+	// the editor so authoring never opens the modal unexpectedly.
 	useEffect(() => {
-		if (isEditor || !allowed || 'click' === (trigger?.type || 'click')) return;
-		return setupTrigger(trigger, openModal);
+		if (isEditor || !allowed) return;
+
+		const extra = Array.isArray(trigger?.combine) ? trigger.combine : [];
+		const types = [...new Set([trigger?.type || 'click', ...extra])].filter(t => t && 'click' !== t);
+		if (!types.length) return;
+
+		const cleanups = types.map(t => setupTrigger({ ...trigger, type: t }, openModal));
+		return () => cleanups.forEach(fn => fn && fn());
 	}, []);
 
 	// URL hash deep-link trigger (independent of trigger type)
@@ -81,7 +88,7 @@ const Button = ({ attributes, EleId, innerContent = null, isEditor = false, edit
 		</div>}
 
 		{/* Modal */}
-		{modal && <Modal attributes={attributes} setModal={setModal} innerContent={innerContent} isEditor={isEditor} editorChildren={editorChildren} />}
+		{modal && <Modal attributes={attributes} EleId={EleId} setModal={setModal} innerContent={innerContent} isEditor={isEditor} editorChildren={editorChildren} />}
 
 	</div>
 }

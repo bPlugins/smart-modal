@@ -33,6 +33,21 @@ Smart Modal is an ideal tool for highlighting unique content, quickly sharing li
 - **Use It Everywhere**: Reuse modals as many times as you like, on any post, page, or template — completely unlimited.
 
 
+### 🚀 Upgrade to Smart Modal Pro
+
+Everything above is free. Go Pro to unlock server-side targeting and conversion tools:
+
+- **Site-wide Auto-Display**: Show a modal automatically across your whole site — no shortcode or block placement needed.
+- **Page & Post Targeting**: Include or exclude by specific page/post ID, post type, homepage, blog page, search, and 404 — all server-side.
+- **User Targeting**: Show or hide popups by login status (logged-in / logged-out) and by specific user roles.
+- **Combine Multiple Triggers**: Open on ANY of several triggers at once with OR logic (e.g. exit-intent OR 60% scroll).
+- **Countdown Timer**: Add urgency inside the modal — a fixed deadline or an evergreen per-visitor timer.
+- **Custom Close Icon**: Move the close icon to any corner or just outside the box, and use your own image.
+
+
+👉 **[Get Smart Modal Pro](https://bplugins.com/products/smart-modal/pricing)**
+
+
 = How to use Smart Modal =
 - First, install the Smart Modal plugin from the WordPress dashboard.
 - Add the Block Name from the block category called "widgets" in the Gutenberg editor.

@@ -1,15 +1,16 @@
 import { createElement, useEffect, useRef, useState } from 'react';
 import { closeIcon as closeIconSvg } from '../../utils/icons';
+import Countdown from './Countdown';
 
-const Modal = ({ attributes, setModal, innerContent = null, editorChildren = null, isEditor = false }) => {
-    const { content = {}, title = {}, modal: modalCfg = {}, closeIcon = {}, advanced = {}, contentSource = 'classic', layout = {} } = attributes;
+const Modal = ({ attributes, EleId, setModal, innerContent = null, editorChildren = null, isEditor = false }) => {
+    const { content = {}, title = {}, modal: modalCfg = {}, closeIcon = {}, advanced = {}, contentSource = 'classic', layout = {}, countdown = {} } = attributes;
     const isBlocks = 'blocks' === contentSource;
     const displayMode = layout?.displayMode || 'modal';
     const isOverlayMode = 'modal' === displayMode || 'fullscreen' === displayMode;
     const modalRef = useRef(null);
     const contentRef = useRef(null);
     const [visible, setVisible] = useState(false);
-    const [countdown, setCountdown] = useState(advanced?.autoCloseSec || 0);
+    const [autoCloseLeft, setAutoCloseLeft] = useState(advanced?.autoCloseSec || 0);
 
     const close = () => setModal(false);
 
@@ -59,9 +60,9 @@ const Modal = ({ attributes, setModal, innerContent = null, editorChildren = nul
     useEffect(() => {
         if (isEditor || !advanced?.autoCloseSec) return;
 
-        setCountdown(advanced.autoCloseSec);
+        setAutoCloseLeft(advanced.autoCloseSec);
         const interval = setInterval(() => {
-            setCountdown((c) => {
+            setAutoCloseLeft((c) => {
                 if (c <= 1) {
                     clearInterval(interval);
                     close();
@@ -98,17 +99,19 @@ const Modal = ({ attributes, setModal, innerContent = null, editorChildren = nul
             }}
         >
             <div className={`modal_area ${animClass}`} role="dialog" aria-modal="true" aria-label={content?.title || ''} tabIndex={-1} ref={modalRef}>
-                {/* Close Icon */}
+                {/* Close Icon — Pro: custom image + corner position + place outside */}
                 {false !== closeIcon?.show && (
                     <div
-                        className="closeIcon"
+                        className={`closeIcon closePos-${closeIcon?.position || 'tr'}${closeIcon?.outside ? ' closeOutside' : ''}`}
                         onClick={close}
                         onKeyDown={(e) => { if ('Enter' === e.key || ' ' === e.key) { e.preventDefault(); close(); } }}
                         role="button"
                         aria-label="Close Modal"
                         tabIndex={0}
                     >
-                        {closeIconSvg}
+                        {'image' === closeIcon?.source && closeIcon?.image?.url
+                            ? <img className="closeImg" src={closeIcon.image.url} alt={closeIcon.image.alt || 'Close'} />
+                            : closeIconSvg}
                     </div>
                 )}
 
@@ -125,9 +128,14 @@ const Modal = ({ attributes, setModal, innerContent = null, editorChildren = nul
                     ? <div className="bpsmb_inner_content">{editorChildren}</div>
                     : <div className="bpsmb_inner_content" ref={contentRef}></div>)}
 
+                {/* Marketing countdown timer inside the modal (Pro) */}
+                {countdown?.enable && (
+                    <Countdown config={countdown} EleId={EleId} isEditor={isEditor} onEnd={countdown?.closeOnEnd ? close : undefined} />
+                )}
+
                 {/* Auto-close countdown */}
                 {advanced?.autoCloseSec > 0 && advanced?.showCountdown && (
-                    <div className="bpsmbCountdown">{countdown}s</div>
+                    <div className="bpsmbCountdown">{autoCloseLeft}s</div>
                 )}
 
                 {/* Secondary dismiss button */}
