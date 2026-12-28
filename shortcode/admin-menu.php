@@ -84,6 +84,10 @@ class BPSMB_Admin_Menu{
     }
 	
     public function displayContent( $post ){
+        // Lets render.php give this modal a stable browser-storage key (its post ID).
+        $previous = isset( $GLOBALS['bpsmb_current_modal_id'] ) ? $GLOBALS['bpsmb_current_modal_id'] : 0;
+        $GLOBALS['bpsmb_current_modal_id'] = (int) $post->ID;
+
         $blocks = parse_blocks( $post->post_content );
         $output = '';
         foreach ( $blocks as $block ) {
@@ -91,6 +95,8 @@ class BPSMB_Admin_Menu{
                 $output .= render_block( $block );
             }
         }
+
+        $GLOBALS['bpsmb_current_modal_id'] = $previous;
         return $output;
     }
 

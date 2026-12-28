@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { produce } from 'immer';
-import { PanelBody, Button, __experimentalBoxControl as BoxControl, RangeControl, __experimentalUnitControl as UnitControl, PanelRow, __experimentalBorderBoxControl as BorderBoxControl, SelectControl, ToggleControl } from '@wordpress/components';
+import { Button, __experimentalBoxControl as BoxControl, RangeControl, __experimentalUnitControl as UnitControl, PanelRow, __experimentalBorderBoxControl as BorderBoxControl, SelectControl, ToggleControl } from '@wordpress/components';
+import { PanelBody } from '../Panel/AccordionPanel';
 import { Typography, ColorsControl, ShadowControl, Label, ColorControl } from '../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../bpl-tools/Components/Deprecated';
 import { pxUnit, emUnit, perUnit } from '../../../../../../bpl-tools/utils/options';

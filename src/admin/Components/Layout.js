@@ -2,6 +2,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
 
 import Header from '../../../../bpl-tools/Admin/Header';
+import BFCMBanner from './BFCMBanner/BFCMBanner';
 
 const navigation = [
 	{ name: __( 'Welcome', 'smart-modal' ), href: '/welcome' },
@@ -17,6 +18,7 @@ const Layout = (props) => {
 	const location = useLocation();
 
 	return <div className='bPlDashboard'>
+		<BFCMBanner {...props} />
 		<Header {...props}>
 			<nav className='bPlDashboardNav'>
 				{navigation

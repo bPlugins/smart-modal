@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: modal, popup, content, lightbox, block
 Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.3.0
+Stable tag: 1.4.2
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -141,6 +141,19 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.4.2 - 2 December, 2026 =
+* New: Black Friday deal page under the Smart Modal menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
+* Update: The Black Friday banners and the link on the Plugins page now open the deal page.
+
+= 1.4.1 - 17 November, 2026 =
+* New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
+* Update: Added Black Friday special discount action link and UI enhancements.
+
+= 1.4.0 - 30 October, 2026 =
+* Fix: Modal not opening on the front end due to a React version conflict.
+* Fix: Fatal error when Smart Modal Pro is activated alongside the free version.
+* Fix: Frequency cap and show-once limits now persist across pages for modals added via shortcode.
+
 = 1.3.0 - 23 July, 2026 =
 * New: Modern admin dashboard — a Welcome page with a getting-started guide (Gutenberg, Shortcode, Elementor, PHP), live demos, and changelog.
 * New: One-click access to documentation and support from the dashboard.
@@ -190,6 +203,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Upgrade to 1.4.1 for Black Friday promotions and latest UI improvements.
+
+= 1.4.0 - 30 October, 2026 =
+* Fixes the modal not opening on the front end. Recommended for all users.
 
 = 1.3.0 - 23 July, 2026 =
 * Adds a modern admin dashboard with a getting-started guide, demos, and quick links to docs & support.

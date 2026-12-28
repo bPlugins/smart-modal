@@ -1,3 +1,4 @@
+import { __, sprintf } from '@wordpress/i18n';
 import { gutenbergTabIcon, shortcodeTabIcon, elementorTabIcon, phpTabIcon, modalDemoIcon, barDemoIcon, slideInDemoIcon, fullscreenDemoIcon } from './icons';
 
 const slug = 'smart-modal';
@@ -6,7 +7,7 @@ const proPlanId = 57877;
 const publicKey = 'pk_3ed3e27c148a113d40ea2716cde79';
 
 export const dashboardInfo = (info) => {
-	const { version, isPremium, hasPro, adminUrl, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
+	const { version, isPremium, hasPro, adminUrl, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '', bfcm } = info;
 
 	const proSuffix = isPremium ? ' Pro' : '';
 
@@ -18,6 +19,7 @@ export const dashboardInfo = (info) => {
 		version,
 		isPremium,
 		hasPro,
+		bfcm,
 		displayOurPlugins: true,
 		media: {
 			logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
@@ -42,6 +44,54 @@ export const dashboardInfo = (info) => {
 			label: 'Create a Modal',
 			url: `${adminUrl}post-new.php?post_type=bpsmb`,
 		},
+	};
+};
+
+// Sale page (the "Black Friday" submenu); dates, discount and coupon come from PHP (BPSMB_SModal\Deal)
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: 'Smart Modal',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'smart-modal'),
+			licenses: [1, 3, null],
+			featured: 'unlimited',
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock site-wide auto-display, page and user targeting, countdown timers and WooCommerce triggers.', 'smart-modal')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				items: [
+					{ title: __('Site-wide auto-display', 'smart-modal'), description: __('Show a popup on the pages you pick, no shortcode needed', 'smart-modal') },
+					{ title: __('Page targeting', 'smart-modal'), description: __('Include or exclude the homepage, posts, pages, post types, search, 404 or IDs', 'smart-modal') },
+					{ title: __('User targeting', 'smart-modal'), description: __('Show it by login status and user role', 'smart-modal') },
+					{ title: __('Countdown timer', 'smart-modal'), description: __('A fixed deadline, or an evergreen timer for each visitor', 'smart-modal') },
+					{ title: __('WooCommerce triggers', 'smart-modal'), description: __('Open on cart total, add to cart, or when leaving the cart', 'smart-modal') },
+					{ title: __('Email list sync', 'smart-modal'), description: __('Send sign-ups to Mailchimp, MailerLite, Brevo or ConvertKit', 'smart-modal') }
+				]
+			},
+			pricingUrl: `https://checkout.freemius.com/plugin/${productId}/plan/${proPlanId}/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'smart-modal'),
+				endDate
+			)
+		}
 	};
 };
 
@@ -207,6 +257,40 @@ export const welcomeInfo = (adminUrl) => ({
 		],
 	},
 	changelogs: [
+		{
+			version: '1.4.2 - 2 December, 2026',
+			type: 'update',
+			list: [
+				'<strong>New</strong> Black Friday deal page under the Smart Modal menu, with live sale prices and a countdown.',
+				'<strong>Update</strong> The Black Friday banners and the link on the Plugins page now open the deal page.',
+			],
+		},
+		{
+			version: '1.4.1 - 17 November, 2026',
+			type: 'update',
+			list: [
+				'<strong>New</strong> Added Black Friday / Cyber Monday promotional banner and dashboard notifications.',
+				'<strong>Update</strong> Added Black Friday special discount action link and UI enhancements.',
+			],
+		},
+		{
+			version: '1.4.0 - 30 October, 2026',
+			type: 'update',
+			list: [
+				'<strong>Fix</strong> Modal not opening on the front end due to a React version conflict.',
+				'<strong>Fix</strong> Fatal error when Smart Modal Pro is activated alongside the free version.',
+				'<strong>Fix</strong> Frequency cap and show-once limits now persist across pages for modals added via shortcode.',
+			],
+		},
+		{
+			version: '1.3.0 - 23 July, 2026',
+			type: 'new',
+			list: [
+				'<strong>New</strong> Modern admin dashboard — welcome page, getting-started guide, live demos and changelog.',
+				'<strong>New</strong> One-click access to documentation and support from the dashboard.',
+				'<strong>New</strong> "Go Pro!" and "Dashboard" quick links on the Plugins page, plus Docs & Demos row links.',
+			],
+		},
 		{
 			version: '1.2.0 - 21 July, 2026',
 			type: 'new',

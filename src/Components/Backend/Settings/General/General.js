@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, TextControl, ToggleControl, SelectControl } from '@wordpress/components';
+import { TextControl, ToggleControl, SelectControl } from '@wordpress/components';
+import { PanelBody } from '../Panel/AccordionPanel';
 import { TinyEditor } from '../Panel/TinyEditor/TinyEditor';
 import { InlineDetailMediaUpload } from '../../../../../../bpl-tools/Components';
 import { btnAlignOpt, btnTypeOpt, iconPositionOpt, btnIconOpt, contentSourceOpt } from '../../../../utils/options';

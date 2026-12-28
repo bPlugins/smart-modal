@@ -10,10 +10,8 @@ import { generalStyleTabs } from '../../../utils/options';
 import General from './General/General';
 import Style from './Style/Style';
 import Trigger from './Trigger/Trigger';
-
-// Premium flag injected by the plugin (see enqueueBlockEditorAssets in
-// smart-modal.php); false in the auto-generated free build.
-const isPremium = typeof bpsmbpipecheck !== 'undefined' ? Boolean( bpsmbpipecheck ) : false;
+import { AccordionGroup } from './Panel/AccordionPanel';
+import { isPremium, pricingUrl } from '../../../utils/functions';
 
 const Settings = props => {
 	const { attributes, setAttributes } = props;
@@ -35,7 +33,7 @@ const Settings = props => {
 	return <>
 		<InspectorControls>
 
-			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
+			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <AccordionGroup key={tab.name}>
 				{'general' === tab.name && <>
 					<General {...props} updateObj={updateObj} updateObject={updateObject} />
 				</>}
@@ -47,12 +45,12 @@ const Settings = props => {
 				{'style' === tab.name && <>
 					<Style {...props} updateObj={updateObj} updateObject={updateObject} />
 				</>}
-			</>}</TabPanel>
+			</AccordionGroup>}</TabPanel>
 
 			<ProModal
 				isProModalOpen={proModalOpen}
 				setIsProModalOpen={setProModalOpen}
-				link='https://bplugins.com/products/smart-modal/pricing'
+				link={pricingUrl()}
 				title={__( 'Unlock More with Smart Modal Pro!', 'smart-modal' )}
 				description={__( 'Server-side page & user targeting, auto-display and more Pro features are just a click away.', 'smart-modal' )}
 				features={[

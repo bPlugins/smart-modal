@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Smart Modal
  * Description: Modal builder block. Create popup/modal easily.
- * Version: 1.3.0
+ * Version: 1.4.2
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -12,6 +12,15 @@
 
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
+
+// Smart Modal Pro is already loaded and replaces this free version; loading both
+// would redeclare BPSMB_Smart_Modal (fatal error).
+if ( function_exists( 'bpsmb_fs' ) ) {
+	if ( method_exists( bpsmb_fs(), 'set_basename' ) ) {
+		bpsmb_fs()->set_basename( false, __FILE__ );
+	}
+	return;
+}
 
 /**
  * Freemius (Lite) bootstrap.
@@ -69,7 +78,7 @@ class BPSMB_Smart_Modal {
 	
 	public function defined_constants() {
 		$host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-		define( 'BPSMB_VERSION', 'localhost' === $host ? (string) time() : '1.3.0' );
+		define( 'BPSMB_VERSION', 'localhost' === $host ? (string) time() : '1.4.2' );
 		define( 'BPSMB_DIR_URL', plugin_dir_url(__FILE__) );
 		define( 'BPSMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	}
@@ -80,12 +89,31 @@ class BPSMB_Smart_Modal {
 
 		require_once plugin_dir_path(__FILE__) . '/includes/admin-menu.php';
 		new BPSMB_SModal\BPSMB_Dashboard();
+
+		require_once plugin_dir_path(__FILE__) . '/includes/Deal.php';
+		new BPSMB_SModal\Deal();
+
+		require_once plugin_dir_path(__FILE__) . '/includes/BFCMNotice.php';
 	 }
 
 	public function pluginActionLinks( $links ) {
 		$dashboard = admin_url( 'edit.php?post_type=bpsmb&page=smart-modal' );
 
-		$links['go_pro']   = sprintf( '<a href="%s" style="color:#0B81EE;font-weight:bold" target="_blank">%s</a>', 'https://bplugins.com/products/smart-modal/pricing', esc_html__( 'Go Pro!', 'smart-modal' ) );
+		$links['go_pro']   = sprintf( '<a href="%s" style="color:#0B81EE;font-weight:bold" target="_blank">%s</a>', 'https://checkout.freemius.com/plugin/35199/plan/57877/', esc_html__( 'Go Pro!', 'smart-modal' ) );
+
+		if ( BPSMB_SModal\Deal::isActive() ) {
+			$links['bfcm-deal'] = sprintf(
+				'<a href="%s" style="%s">%s</a>',
+				esc_url( BPSMB_SModal\Deal::url() ),
+				esc_attr( 'color: #dc2626; font-weight: 700;' ),
+				esc_html( sprintf(
+					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+					__( 'Get Pro Now and Save %s in this BFCM!', 'smart-modal' ),
+					BPSMB_SModal\Deal::offText()
+				) )
+			);
+		}
+
 		$links['dashboard'] = sprintf( '<a href="%s" style="color:#0B81EE;font-weight:bold">%s</a>', esc_url( $dashboard ), esc_html__( 'Dashboard', 'smart-modal' ) );
 
 		return $links;

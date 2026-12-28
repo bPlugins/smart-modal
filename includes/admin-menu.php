@@ -35,7 +35,7 @@ if ( !class_exists( __NAMESPACE__ . '\BPSMB_Dashboard' ) ) {
 		}
 
 		public function dashboardPage() {
-			$is_premium = function_exists( 'bpsmb_fs' ) && bpsmb_fs()->is_premium();
+			$is_premium = function_exists( 'bpsmb_fs' ) && bpsmb_fs() && bpsmb_fs()->can_use_premium_code();
 			?>
 			<div
 				id='bpsmbDashboard'
@@ -44,6 +44,14 @@ if ( !class_exists( __NAMESPACE__ . '\BPSMB_Dashboard' ) ) {
 					'adminUrl'  => admin_url(),
 					'isPremium' => (bool) $is_premium,
 					'hasPro'    => (bool) $is_premium,
+					'bfcm'      => [
+						'show'       => class_exists( 'BPSMB_BFCM_Notice' ) ? \BPSMB_BFCM_Notice::get_instance()->is_active() : false,
+						'nonce'      => wp_create_nonce( 'bpsmb_bfcm_dismiss_nonce' ),
+						'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
+						'pricingUrl' => \BPSMB_SModal\Deal::url(),
+						'endTime'    => \BPSMB_SModal\Deal::endTime() * 1000,
+						'offText'    => \BPSMB_SModal\Deal::offText(),
+					],
 				] ) ); ?>'
 			></div>
 			<?php

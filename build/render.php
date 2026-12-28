@@ -32,11 +32,16 @@ if ( ! ( function_exists( 'bpsmb_is_premium' ) && bpsmb_is_premium() ) ) {
     }
 }
 
+// Stable browser-storage key (frequency cap, show-once). The DOM id above is a
+// per-request counter, so a modal from the Smart Modal post type uses its post ID.
+$store_key = ! empty( $GLOBALS['bpsmb_current_modal_id'] ) ? 'bpsmb-modal-' . (int) $GLOBALS['bpsmb_current_modal_id'] : $id;
+
 $content_source = isset( $attributes['contentSource'] ) ? $attributes['contentSource'] : 'classic';
 ?>
 <div
     <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?>
     id="<?php echo esc_attr( $id ); ?>"
+    data-store-key="<?php echo esc_attr( $store_key ); ?>"
     data-attributes="<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>">
     <?php
     // In "blocks" mode the modal content is authored with InnerBlocks and rendered

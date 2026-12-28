@@ -1,6 +1,6 @@
 {
 	"name": "smart-modal",
-	"version": "1.3.0",
+	"version": "1.4.2",
 	"description": "Modal builder block. Create popup/modal easily.",
 	"author": "bPlugins",
 	"license": "GPL-3.0-or-later",
@@ -19,8 +19,7 @@
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
 		"find-ds": "find . -name '.DS_Store' -delete",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"zip": "npm run build && npm run i18n && npm run find-ds && rm -f smart-modal.zip && zip -r smart-modal.zip smart-modal.php shortcode includes vendor assets build languages readme.txt -x '*.DS_Store'",
-		"bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
+		"zip": "npm run build && npm run i18n && npm run find-ds && rm -f smart-modal.zip && cd .. && zip -r smart-modal/smart-modal.zip smart-modal/smart-modal.php smart-modal/shortcode smart-modal/includes smart-modal/assets smart-modal/build smart-modal/languages smart-modal/vendor smart-modal/readme.txt -x '*/.DS_Store' '*.map'"
 	},
 	"dependencies": {
 		"@wordpress/components": "^29.0.0",

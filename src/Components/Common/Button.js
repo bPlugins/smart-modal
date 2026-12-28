@@ -4,25 +4,25 @@ import { btnIconMap } from '../../utils/icons';
 import { setupTrigger } from '../../utils/triggers';
 import { canDisplay, recordImpression } from '../../utils/displayRules';
 
-const Button = ({ attributes, EleId, innerContent = null, isEditor = false, editorChildren = null }) => {
+const Button = ({ attributes, EleId, storeKey = EleId, innerContent = null, isEditor = false, editorChildren = null }) => {
 	const [modal, setModal] = useState(false);
 	const { content = {}, button = {}, trigger = {}, displayRules = {}, layout = {} } = attributes;
 	const { btnText } = content;
 
-	const storageKey = `bpsmb_shown_${EleId || 'bpsmb'}`;
+	const storageKey = `bpsmb_shown_${storeKey || 'bpsmb'}`;
 
 	// Evaluate targeting / display rules exactly once (canDisplay has a
 	// one-time "mark visited" side effect, so it must not run every render).
 	const allowedRef = useRef(null);
 	if (null === allowedRef.current) {
-		allowedRef.current = isEditor ? true : canDisplay(displayRules, EleId);
+		allowedRef.current = isEditor ? true : canDisplay(displayRules, storeKey);
 	}
 	const allowed = allowedRef.current;
 
 	// Any open records an impression (for frequency capping) on the front end.
 	const open = () => {
 		setModal(true);
-		if (!isEditor) recordImpression(displayRules, EleId);
+		if (!isEditor) recordImpression(displayRules, storeKey);
 	}
 
 	// Auto-trigger opener, additionally honouring "show once per session".

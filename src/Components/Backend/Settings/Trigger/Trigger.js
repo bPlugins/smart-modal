@@ -1,8 +1,10 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, ToggleControl, SelectControl, RangeControl, TextControl, CheckboxControl } from '@wordpress/components';
-import { CustomCodeEditor, Label, Notice as ProNotice, InlineDetailMediaUpload } from '../../../../../../bpl-tools/Components';
+import { ToggleControl, SelectControl, RangeControl, TextControl, CheckboxControl } from '@wordpress/components';
+import { PanelBody } from '../Panel/AccordionPanel';
+import { CustomCodeEditor, Label, InlineDetailMediaUpload } from '../../../../../../bpl-tools/Components';
 import { triggerTypeOpt, animationTypeOpt, modalPositionOpt, visitorOpt, urlParamModeOpt, displayModeOpt, cornerOpt, barPositionOpt, sizePresetOpt, closePositionOpt, closeSourceOpt, countdownModeOpt } from '../../../../utils/options';
 import Targeting from '../Targeting/Targeting';
+import ProPanel, { ProNotice } from '../Panel/ProPanel';
 
 const Trigger = ({ attributes, setAttributes, updateObject, updateObj, premiumProps = {} }) => {
 	const { trigger, advanced, modal, content, displayRules = {}, layout = {}, closeIcon = {}, countdown = {} } = attributes;
@@ -52,7 +54,7 @@ const Trigger = ({ attributes, setAttributes, updateObject, updateObj, premiumPr
 					<p className='bpsmbHelp'>{__('The modal opens as soon as ANY selected trigger fires (in addition to the primary one above).', 'smart-modal')}</p>
 					{combineOpts.map(o => <CheckboxControl key={o.value} label={o.label} checked={combined.includes(o.value)} onChange={() => toggleCombine(o.value)} />)}
 				</>
-				: <ProNotice status='premium' isIcon>{__('Combine several triggers with OR logic (e.g. exit-intent OR 60% scroll) in the Pro version.', 'smart-modal')}</ProNotice>}
+				: <ProNotice>{__('Combine several triggers with OR logic (e.g. exit-intent OR 60% scroll) in the Pro version.', 'smart-modal')}</ProNotice>}
 
 		</PanelBody>
 
@@ -79,7 +81,7 @@ const Trigger = ({ attributes, setAttributes, updateObject, updateObj, premiumPr
 						<SelectControl label={__('Icon source', 'smart-modal')} labelPosition='side' value={closeIcon?.source || 'default'} options={closeSourceOpt} onChange={val => updateObject('closeIcon', 'source', val)} />
 						{'image' === closeIcon?.source && <InlineDetailMediaUpload className='mb20' label={__('Close image', 'smart-modal')} value={closeIcon?.image} onChange={val => updateObject('closeIcon', 'image', val)} />}
 					</>
-					: <ProNotice status='premium' isIcon>{__('Move the close icon to any corner (or outside the box) and use your own image in the Pro version.', 'smart-modal')}</ProNotice>}
+					: <ProNotice>{__('Move the close icon to any corner (or outside the box) and use your own image in the Pro version.', 'smart-modal')}</ProNotice>}
 			</>}
 
 			<ToggleControl className='mb20' label={__('Close on overlay click', 'smart-modal')} checked={advanced?.closeOnOverlay} onChange={val => updateObject('advanced', 'closeOnOverlay', val)} />
@@ -152,25 +154,25 @@ const Trigger = ({ attributes, setAttributes, updateObject, updateObj, premiumPr
 
 		</PanelBody>
 
-		<PanelBody className='bPlPanelBody bpsmbPanelBody' title={<>{__('Countdown Timer', 'smart-modal')} {!isPremium && proTag}</>} initialOpen={false}>
-			{isPremium
-				? <>
-					<ToggleControl className='mb20' label={__('Show countdown timer inside the modal', 'smart-modal')} checked={!!countdown?.enable} onChange={val => updateObject('countdown', 'enable', val)} />
+		{isPremium ? <PanelBody className='bPlPanelBody bpsmbPanelBody' title={__('Countdown Timer', 'smart-modal')} initialOpen={false}>
+			<ToggleControl className='mb20' label={__('Show countdown timer inside the modal', 'smart-modal')} checked={!!countdown?.enable} onChange={val => updateObject('countdown', 'enable', val)} />
 
-					{countdown?.enable && <>
-						<SelectControl label={__('Mode', 'smart-modal')} labelPosition='side' value={countdown?.mode || 'evergreen'} options={countdownModeOpt} onChange={val => updateObject('countdown', 'mode', val)} />
+			{countdown?.enable && <>
+				<SelectControl label={__('Mode', 'smart-modal')} labelPosition='side' value={countdown?.mode || 'evergreen'} options={countdownModeOpt} onChange={val => updateObject('countdown', 'mode', val)} />
 
-						{'fixed' === (countdown?.mode || 'evergreen')
-							? <TextControl type='datetime-local' label={__('Deadline', 'smart-modal')} help={__('Everyone sees the same end time.', 'smart-modal')} value={countdown?.datetime || ''} onChange={val => updateObject('countdown', 'datetime', val)} />
-							: <RangeControl label={__('Minutes per visitor', 'smart-modal')} help={__('A personal timer that starts on each visitor\'s first view.', 'smart-modal')} value={countdown?.minutes ?? 10} onChange={val => updateObject('countdown', 'minutes', val)} min={1} max={1440} />}
+				{'fixed' === (countdown?.mode || 'evergreen')
+					? <TextControl type='datetime-local' label={__('Deadline', 'smart-modal')} help={__('Everyone sees the same end time.', 'smart-modal')} value={countdown?.datetime || ''} onChange={val => updateObject('countdown', 'datetime', val)} />
+					: <RangeControl label={__('Minutes per visitor', 'smart-modal')} help={__('A personal timer that starts on each visitor\'s first view.', 'smart-modal')} value={countdown?.minutes ?? 10} onChange={val => updateObject('countdown', 'minutes', val)} min={1} max={1440} />}
 
-						<TextControl label={__('Expired message', 'smart-modal')} value={countdown?.endText || ''} onChange={val => updateObject('countdown', 'endText', val)} />
+				<TextControl label={__('Expired message', 'smart-modal')} value={countdown?.endText || ''} onChange={val => updateObject('countdown', 'endText', val)} />
 
-						<ToggleControl className='mb20' label={__('Close modal when the timer ends', 'smart-modal')} checked={!!countdown?.closeOnEnd} onChange={val => updateObject('countdown', 'closeOnEnd', val)} />
-					</>}
-				</>
-				: <ProNotice status='premium' isIcon>{__('Add an urgency countdown — fixed deadline or an evergreen per-visitor timer — inside the modal in the Pro version.', 'smart-modal')}</ProNotice>}
-		</PanelBody>
+				<ToggleControl className='mb20' label={__('Close modal when the timer ends', 'smart-modal')} checked={!!countdown?.closeOnEnd} onChange={val => updateObject('countdown', 'closeOnEnd', val)} />
+			</>}
+		</PanelBody> : <ProPanel
+			title={__('Countdown Timer', 'smart-modal')}
+			proTitle={__('Countdown Timer for Urgency', 'smart-modal')}
+			description={__('Add an urgency countdown inside the modal — a fixed deadline everyone shares, or an evergreen timer that starts on each visitor’s first view. Show a custom message or close the modal when time runs out.', 'smart-modal')}
+		/>}
 
 		<Targeting attributes={attributes} setAttributes={setAttributes} premiumProps={premiumProps} />
 

@@ -1,4 +1,4 @@
-import { createRoot } from 'react-dom/client';
+import { createRoot } from '@wordpress/element';
 import './style.scss';
 
 import Style from './Components/Common/Style';
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		createRoot(appRoot).render(<>
 			<Style attributes={attributes} EleId={bpsmbModalBlockEl.id} />
-			<Button attributes={attributes} EleId={bpsmbModalBlockEl.id} innerContent={innerContent} />
+			<Button attributes={attributes} EleId={bpsmbModalBlockEl.id} storeKey={bpsmbModalBlockEl.dataset.storeKey || bpsmbModalBlockEl.id} innerContent={innerContent} />
 		</>);
 
 		bpsmbModalBlockEl?.removeAttribute('data-attributes');

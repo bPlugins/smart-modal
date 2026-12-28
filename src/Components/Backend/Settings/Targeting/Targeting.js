@@ -1,7 +1,8 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, ToggleControl, SelectControl, TextControl, CheckboxControl } from '@wordpress/components';
+import { ToggleControl, SelectControl, TextControl, CheckboxControl } from '@wordpress/components';
+import { PanelBody } from '../Panel/AccordionPanel';
 import { Label } from '../../../../../../bpl-tools/Components';
-import { PremiumPanel } from '../../../../../../bpl-tools/ProControls';
+import ProPanel from '../Panel/ProPanel';
 
 // Post types + roles injected by the plugin (see enqueueBlockEditorAssets).
 const editorData = typeof bpsmbEditorData !== 'undefined' ? bpsmbEditorData : { postTypes: [], roles: [] };
@@ -43,18 +44,17 @@ const Targeting = ({ attributes, setAttributes, premiumProps = {} }) => {
 
 	const toggleInList = (list, slug) => (list || []).includes(slug) ? (list || []).filter(s => s !== slug) : [...(list || []), slug];
 
-	const title = <>{__('Page & User Targeting', 'smart-modal')} <span className='labelPro'>{__('Pro', 'smart-modal')}</span></>;
-
-	return <PanelBody className='bPlPanelBody bpsmbPanelBody' title={title} initialOpen={false}>
-
-		{!isPremium && <PremiumPanel
-			title={__('Auto-display with Page & User Targeting', 'smart-modal')}
+	if (!isPremium) {
+		return <ProPanel
+			title={__('Page & User Targeting', 'smart-modal')}
+			proTitle={__('Auto-display with Page & User Targeting', 'smart-modal')}
 			description={__('Show this modal automatically on the pages you choose — by page, post, post type, homepage, archive, 404 — and to the right people by login status and role. No shortcode needed.', 'smart-modal')}
-			pricingUrl='https://bplugins.com/products/smart-modal/pricing'
-			buttonLabel={__('Get Pro', 'smart-modal')}
-		/>}
+		/>;
+	}
 
-		{isPremium && <>
+	return <PanelBody className='bPlPanelBody bpsmbPanelBody' title={__('Page & User Targeting', 'smart-modal')} initialOpen={false}>
+
+		<>
 			<ToggleControl
 				className='mb20'
 				label={__('Auto-display on matching pages', 'smart-modal')}
@@ -104,7 +104,7 @@ const Targeting = ({ attributes, setAttributes, premiumProps = {} }) => {
 					onChange={() => setUser('roles', toggleInList(users.roles, role.slug))}
 				/>)}
 			</>}
-		</>}
+		</>
 
 	</PanelBody>;
 };
