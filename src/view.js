@@ -1,29 +1,40 @@
 import { createRoot } from '@wordpress/element';
 import './style.scss';
 
+import { setGoogleFonts } from '../../bpl-tools/utils/googleFonts';
 import Style from './Components/Common/Style';
 import Button from './Components/Common/Button';
 
+const mount = el => {
+	// Printed by render.php. An element without it was typed by hand and is not a modal.
+	const settings = el.querySelector(':scope > script.bpsmb-settings[type="application/json"]');
+	if (!settings) return;
+
+	let attributes;
+	try {
+		attributes = JSON.parse(settings.textContent);
+	} catch (e) {
+		return; // This one cannot open; the others on the page still do.
+	}
+	settings.remove();
+
+	// Server-rendered InnerBlocks content (blocks mode). Left in the DOM (hidden)
+	// so inner-block view scripts initialise normally; Modal re-parents it on open.
+	const innerContent = el.querySelector(':scope > .bpsmb-inner-blocks-content') || null;
+
+	// Mount the React app in its own child node so it never wipes the inner content.
+	const appRoot = document.createElement('div');
+	appRoot.className = 'bpsmb-app-root';
+	el.appendChild(appRoot);
+
+	createRoot(appRoot).render(<>
+		<Style attributes={attributes} EleId={el.id} />
+		<Button attributes={attributes} EleId={el.id} storeKey={el.dataset.storeKey || el.id} innerContent={innerContent} />
+	</>);
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-	const bpsmbModalBlockEls = document.querySelectorAll('.wp-block-bpsmb-smart-modal-block');
+	setGoogleFonts(true === window.bpsmbView?.googleFonts);
 
-	bpsmbModalBlockEls.forEach(bpsmbModalBlockEl => {
-		const attributes = JSON.parse(bpsmbModalBlockEl.dataset.attributes);
-
-		// Server-rendered InnerBlocks content (blocks mode). Left in the DOM (hidden)
-		// so inner-block view scripts initialise normally; Modal re-parents it on open.
-		const innerContent = bpsmbModalBlockEl.querySelector(':scope > .bpsmb-inner-blocks-content') || null;
-
-		// Mount the React app in its own child node so it never wipes the inner content.
-		const appRoot = document.createElement('div');
-		appRoot.className = 'bpsmb-app-root';
-		bpsmbModalBlockEl.appendChild(appRoot);
-
-		createRoot(appRoot).render(<>
-			<Style attributes={attributes} EleId={bpsmbModalBlockEl.id} />
-			<Button attributes={attributes} EleId={bpsmbModalBlockEl.id} storeKey={bpsmbModalBlockEl.dataset.storeKey || bpsmbModalBlockEl.id} innerContent={innerContent} />
-		</>);
-
-		bpsmbModalBlockEl?.removeAttribute('data-attributes');
-	});
+	document.querySelectorAll('.wp-block-bpsmb-smart-modal-block').forEach(mount);
 });

@@ -15,7 +15,7 @@
     border-radius: 3px;
 }
 
-.bpsmbFrontShortcode .tooltip {
+.bpsmbFrontShortcode .bpsmbTooltip {
     visibility: hidden;
     width: 140px;
     background-color: #555;
@@ -32,7 +32,7 @@
     transition: opacity 0.3s;
 }
 
-.bpsmbFrontShortcode .tooltip::after {
+.bpsmbFrontShortcode .bpsmbTooltip::after {
     content: "";
     position: absolute;
     top: 100%;
@@ -43,7 +43,7 @@
     border-color: #555 transparent transparent transparent;
 }
 
-.bpsmbFrontShortcode:hover .tooltip {
+.bpsmbFrontShortcode:hover .bpsmbTooltip {
     visibility: visible;
     opacity: 1;
 }

@@ -1,49 +1,59 @@
 <?php
 /**
- * Plugin Name: Smart Modal
+ * Plugin Name: Smart Modal – Create Custom Popups with Trigger Options
  * Description: Modal builder block. Create popup/modal easily.
- * Version: 1.4.2
+ * Version: 1.4.3
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * License: GPLv3
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: smart-modal
  */
 
 // ABS PATH
-if ( !defined( 'ABSPATH' ) ) { exit; }
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
 
-// Smart Modal Pro is already loaded and replaces this free version; loading both
-// would redeclare BPSMB_Smart_Modal (fatal error).
+// Smart Modal Pro is active (it defines bpsmb_fs) and brings all of this itself, so this copy stays idle.
 if ( function_exists( 'bpsmb_fs' ) ) {
-	if ( method_exists( bpsmb_fs(), 'set_basename' ) ) {
-		bpsmb_fs()->set_basename( false, __FILE__ );
-	}
 	return;
 }
 
 /**
  * Freemius (Lite) bootstrap.
+ *
+ * Declared inside an if: PHP declares a top-level function before the file runs, so the check above would
+ * always find it. Smart Modal Pro also calls bpsmb_fs()->set_basename() when it is activated while this
+ * plugin is loaded; in Freemius Lite that does nothing.
  */
-if ( !function_exists( 'bpsmb_fs' ) ) {
+if ( ! function_exists( 'bpsmb_fs' ) ) {
+	/**
+	 * Starts Freemius Lite once and returns it.
+	 */
 	function bpsmb_fs() {
 		global $bpsmb_fs;
 
-		if ( !isset( $bpsmb_fs ) ) {
-			require_once dirname( __FILE__ ) . '/vendor/freemius-lite/start.php';
+		if ( ! isset( $bpsmb_fs ) ) {
+			require_once __DIR__ . '/vendor/freemius-lite/start.php';
 
-			$bpsmb_fs = fs_lite_dynamic_init( [
-				'id'         => '35199',
-				'slug'       => 'smart-modal',
-				'type'       => 'plugin',
-				'public_key' => 'pk_3ed3e27c148a113d40ea2716cde79',
-				'is_premium' => false,
-				'menu'       => [
-					'slug'       => 'edit.php?post_type=bpsmb',
-					'first-path' => 'edit.php?post_type=bpsmb&page=smart-modal#/pricing',
-					'support'    => false,
-				],
-			] );
+			$bpsmb_fs = fs_lite_dynamic_init(
+				[
+					'id'         => '35199',
+					'slug'       => 'smart-modal',
+					'type'       => 'plugin',
+					'public_key' => 'pk_3ed3e27c148a113d40ea2716cde79',
+					'is_premium' => false,
+					'__FILE__'   => __FILE__,
+					'icon'       => plugin_dir_url( __FILE__ ) . 'assets/images/icon.png',
+					'menu'       => [
+						'slug'       => 'edit.php?post_type=bpsmb',
+						'first-path' => 'edit.php?post_type=bpsmb&page=smart-modal#/welcome',
+						'support'    => false,
+					],
+				]
+			);
 		}
 		return $bpsmb_fs;
 	}
@@ -51,102 +61,10 @@ if ( !function_exists( 'bpsmb_fs' ) ) {
 	do_action( 'bpsmb_fs_loaded' );
 }
 
+define( 'BPSMB_VERSION', '1.4.3' );
+define( 'BPSMB_FILE', __FILE__ );
+define( 'BPSMB_DIR_URL', plugin_dir_url( __FILE__ ) );
+define( 'BPSMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
-class BPSMB_Smart_Modal {
-	public static $instance;
-
-	private function __construct()
-	{
-		$this->defined_constants();
-		$this->load_classes();
-
-		add_action( 'init', [ $this, 'onInit' ] );
-		add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
-		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueBlockEditorAssets' ] );
-		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ $this, 'pluginActionLinks' ] );
-		add_filter( 'plugin_row_meta', [ $this, 'pluginRowMeta' ], 10, 2 );
-	}
-
-	public static function get_instance(){
-		if(self::$instance){
-			return self::$instance;
-		}
-
-		self::$instance = new self();
-		return self::$instance;
-	}
-	
-	public function defined_constants() {
-		$host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-		define( 'BPSMB_VERSION', 'localhost' === $host ? (string) time() : '1.4.2' );
-		define( 'BPSMB_DIR_URL', plugin_dir_url(__FILE__) );
-		define( 'BPSMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
-	}
-
-	public function load_classes() {
-		require_once plugin_dir_path(__FILE__) . '/shortcode/admin-menu.php';
-		new BPSMB_SModal\BPSMB_Admin_Menu();
-
-		require_once plugin_dir_path(__FILE__) . '/includes/admin-menu.php';
-		new BPSMB_SModal\BPSMB_Dashboard();
-
-		require_once plugin_dir_path(__FILE__) . '/includes/Deal.php';
-		new BPSMB_SModal\Deal();
-
-		require_once plugin_dir_path(__FILE__) . '/includes/BFCMNotice.php';
-	 }
-
-	public function pluginActionLinks( $links ) {
-		$dashboard = admin_url( 'edit.php?post_type=bpsmb&page=smart-modal' );
-
-		$links['go_pro']   = sprintf( '<a href="%s" style="color:#0B81EE;font-weight:bold" target="_blank">%s</a>', 'https://checkout.freemius.com/plugin/35199/plan/57877/', esc_html__( 'Go Pro!', 'smart-modal' ) );
-
-		if ( BPSMB_SModal\Deal::isActive() ) {
-			$links['bfcm-deal'] = sprintf(
-				'<a href="%s" style="%s">%s</a>',
-				esc_url( BPSMB_SModal\Deal::url() ),
-				esc_attr( 'color: #dc2626; font-weight: 700;' ),
-				esc_html( sprintf(
-					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-					__( 'Get Pro Now and Save %s in this BFCM!', 'smart-modal' ),
-					BPSMB_SModal\Deal::offText()
-				) )
-			);
-		}
-
-		$links['dashboard'] = sprintf( '<a href="%s" style="color:#0B81EE;font-weight:bold">%s</a>', esc_url( $dashboard ), esc_html__( 'Dashboard', 'smart-modal' ) );
-
-		return $links;
-	}
-
-	public function pluginRowMeta( $links, $file ) {
-		if ( plugin_basename( __FILE__ ) === $file ) {
-			$links[] = sprintf( '<a href="https://bplugins.com/docs/smart-modal/" target="_blank">%s</a>', esc_html__( 'Docs & FAQs', 'smart-modal' ) );
-			$links[] = sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'edit.php?post_type=bpsmb&page=smart-modal#/demos' ) ), esc_html__( 'Demos', 'smart-modal' ) );
-		}
-		return $links;
-	}
-
-	 public function adminEnqueueScripts($hook)
-	 {
-		 if ('edit.php' === $hook || 'post.php' === $hook) {
-			 wp_enqueue_style('bpsmbAdmin', BPSMB_DIR_URL . 'assets/css/admin.css', [], BPSMB_VERSION);
-			 wp_enqueue_script('bpsmbAdmin', BPSMB_DIR_URL . 'assets/js/admin.js', ['wp-i18n'], BPSMB_VERSION, true);
-		 }
-	 }
-
-	/**
-	 * Expose the premium flag to the block editor. Always false in the free
-	 * build, so Pro-only controls (Page & User Targeting, countdown, combined
-	 * triggers, custom close icon) render as a locked upsell. Mirrors the pro
-	 * build's `bpsmbpipecheck` global.
-	 */
-	public function enqueueBlockEditorAssets() {
-		wp_add_inline_script( 'bpsmb-smart-modal-block-editor-script', 'const bpsmbpipecheck=false;', 'before' );
-	}
-
-	public function onInit(){
-		register_block_type( __DIR__ . '/build' );
-	}
-}
+require_once BPSMB_DIR_PATH . 'includes/Plugin.php';
 BPSMB_Smart_Modal::get_instance();

@@ -1,9 +1,12 @@
-import { createElement, useEffect, useRef, useState } from 'react';
+import { createElement, useEffect, useMemo, useRef, useState } from 'react';
+import { __ } from '@wordpress/i18n';
 import { closeIcon as closeIconSvg } from '../../utils/icons';
-import Countdown from './Countdown';
+import { safeHtml } from '../../utils/safeHtml';
 
-const Modal = ({ attributes, EleId, setModal, innerContent = null, editorChildren = null, isEditor = false }) => {
-    const { content = {}, title = {}, modal: modalCfg = {}, closeIcon = {}, advanced = {}, contentSource = 'classic', layout = {}, countdown = {} } = attributes;
+const TITLE_TAGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span'];
+
+const Modal = ({ attributes, setModal, innerContent = null, editorChildren = null, isEditor = false }) => {
+    const { content = {}, title = {}, modal: modalCfg = {}, closeIcon = {}, advanced = {}, contentSource = 'classic', layout = {} } = attributes;
     const isBlocks = 'blocks' === contentSource;
     const displayMode = layout?.displayMode || 'modal';
     const isOverlayMode = 'modal' === displayMode || 'fullscreen' === displayMode;
@@ -11,6 +14,8 @@ const Modal = ({ attributes, EleId, setModal, innerContent = null, editorChildre
     const contentRef = useRef(null);
     const [visible, setVisible] = useState(false);
     const [autoCloseLeft, setAutoCloseLeft] = useState(advanced?.autoCloseSec || 0);
+
+    const desc = useMemo(() => safeHtml(content?.desc), [content?.desc]);
 
     const close = () => setModal(false);
 
@@ -90,7 +95,7 @@ const Modal = ({ attributes, EleId, setModal, innerContent = null, editorChildre
 
     return (
         <div
-            className={`bpsmb_modal_main_area ${modeClass} ${visible ? 'isVisible' : ''}`}
+            className={`bpsmb_modal_main_area ${modeClass} ${visible ? 'bpsmb-isVisible' : ''}`}
             style={mainStyle}
             onClick={(e) => {
                 if (!isEditor && false !== advanced?.closeOnOverlay && isOverlayMode && e.target.classList.contains('bpsmb_modal_main_area')) {
@@ -98,40 +103,33 @@ const Modal = ({ attributes, EleId, setModal, innerContent = null, editorChildre
                 }
             }}
         >
-            <div className={`modal_area ${animClass}`} role="dialog" aria-modal="true" aria-label={content?.title || ''} tabIndex={-1} ref={modalRef}>
-                {/* Close Icon — Pro: custom image + corner position + place outside */}
+            <div className={`bpsmb-modal_area ${animClass}`} role="dialog" aria-modal="true" aria-label={content?.title || ''} tabIndex={-1} ref={modalRef}>
+                {/* Close Icon */}
                 {false !== closeIcon?.show && (
                     <div
-                        className={`closeIcon closePos-${closeIcon?.position || 'tr'}${closeIcon?.outside ? ' closeOutside' : ''}`}
+                        className="bpsmb-closeIcon"
                         onClick={close}
                         onKeyDown={(e) => { if ('Enter' === e.key || ' ' === e.key) { e.preventDefault(); close(); } }}
                         role="button"
-                        aria-label="Close Modal"
+                        aria-label={__('Close Modal', 'smart-modal')}
                         tabIndex={0}
                     >
-                        {'image' === closeIcon?.source && closeIcon?.image?.url
-                            ? <img className="closeImg" src={closeIcon.image.url} alt={closeIcon.image.alt || 'Close'} />
-                            : closeIconSvg}
+                        {closeIconSvg}
                     </div>
                 )}
 
                 {/* Classic content: title + rich-text description */}
                 {!isBlocks && !title?.hide && title?.tag &&
-                    createElement(title?.tag, { className: 'title' }, content?.title)}
+                    createElement(TITLE_TAGS.includes(title.tag) ? title.tag : 'h2', { className: 'bpsmb-title' }, content?.title)}
 
-                {!isBlocks && content?.desc && (
-                    <div className="desc" dangerouslySetInnerHTML={{ __html: content.desc }}></div>
+                {!isBlocks && desc && (
+                    <div className="bpsmb-desc" dangerouslySetInnerHTML={{ __html: desc }}></div>
                 )}
 
                 {/* Blocks content: live InnerBlocks in the editor, re-parented DOM node on the front end */}
                 {isBlocks && (isEditor
                     ? <div className="bpsmb_inner_content">{editorChildren}</div>
                     : <div className="bpsmb_inner_content" ref={contentRef}></div>)}
-
-                {/* Marketing countdown timer inside the modal (Pro) */}
-                {countdown?.enable && (
-                    <Countdown config={countdown} EleId={EleId} isEditor={isEditor} onEnd={countdown?.closeOnEnd ? close : undefined} />
-                )}
 
                 {/* Auto-close countdown */}
                 {advanced?.autoCloseSec > 0 && advanced?.showCountdown && (

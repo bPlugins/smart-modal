@@ -1,23 +1,16 @@
-import { useState } from '@wordpress/element';
 import { InspectorControls } from '@wordpress/block-editor';
 import { TabPanel } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
 
 // Settings Components
-import { tabController, updateData } from '../../../../../bpl-tools/utils/functions';
-import { ProModal } from '../../../../../bpl-tools/ProControls';
+import { updateData } from '../../../../../bpl-tools/utils/functions';
 import { generalStyleTabs } from '../../../utils/options';
 import General from './General/General';
 import Style from './Style/Style';
 import Trigger from './Trigger/Trigger';
 import { AccordionGroup } from './Panel/AccordionPanel';
-import { isPremium, pricingUrl } from '../../../utils/functions';
 
 const Settings = props => {
 	const { attributes, setAttributes } = props;
-
-	const [ proModalOpen, setProModalOpen ] = useState( false );
-	const premiumProps = { isPremium, setIsProModalOpen: setProModalOpen };
 
 	// update object
 	const updateObject = (attr, key, val) => {
@@ -33,34 +26,19 @@ const Settings = props => {
 	return <>
 		<InspectorControls>
 
-			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <AccordionGroup key={tab.name}>
+			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs}>{tab => <AccordionGroup key={tab.name}>
 				{'general' === tab.name && <>
 					<General {...props} updateObj={updateObj} updateObject={updateObject} />
 				</>}
 
 				{'trigger' === tab.name && <>
-					<Trigger {...props} updateObj={updateObj} updateObject={updateObject} premiumProps={premiumProps} />
+					<Trigger {...props} updateObj={updateObj} updateObject={updateObject} />
 				</>}
 
 				{'style' === tab.name && <>
 					<Style {...props} updateObj={updateObj} updateObject={updateObject} />
 				</>}
 			</AccordionGroup>}</TabPanel>
-
-			<ProModal
-				isProModalOpen={proModalOpen}
-				setIsProModalOpen={setProModalOpen}
-				link={pricingUrl()}
-				title={__( 'Unlock More with Smart Modal Pro!', 'smart-modal' )}
-				description={__( 'Server-side page & user targeting, auto-display and more Pro features are just a click away.', 'smart-modal' )}
-				features={[
-					__( 'Auto-display modals site-wide — no shortcode needed', 'smart-modal' ),
-					__( 'Target by page, post, post type, homepage & archive', 'smart-modal' ),
-					__( 'Include / exclude location rules', 'smart-modal' ),
-					__( 'Target by login status and user role', 'smart-modal' ),
-					__( 'Priority support from the bPlugins team', 'smart-modal' ),
-				]}
-			/>
 		</InspectorControls>
 	</>;
 };

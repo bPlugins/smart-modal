@@ -21,14 +21,14 @@ $primaryColor: #4527a4;
 	.bpsmb_modal_plugin {
 		.bpsmb_button_area {
 
-			.btn {
+			.bpsmb-btn {
 				text-align: center;
 				border: none;
 				border-radius: 10px;
 				cursor: pointer;
 			}
 
-			.btnLink {
+			.bpsmb-btnLink {
 				display: inline-flex;
 				align-items: center;
 				background: none;
@@ -36,14 +36,14 @@ $primaryColor: #4527a4;
 				border-radius: 0;
 			}
 
-			.btnImage {
+			.bpsmb-btnImage {
 				display: inline-block;
 				cursor: pointer;
 				max-width: 100%;
 				height: auto;
 			}
 
-			.btnIcon {
+			.bpsmb-btnIcon {
 				display: inline-flex;
 				align-items: center;
 				margin: 0 6px;
@@ -69,7 +69,7 @@ $primaryColor: #4527a4;
 			&.bpsmbPos-top {
 				align-items: flex-start;
 
-				.modal_area {
+				.bpsmb-modal_area {
 					margin-top: 40px;
 				}
 			}
@@ -77,12 +77,12 @@ $primaryColor: #4527a4;
 			&.bpsmbPos-bottom {
 				align-items: flex-end;
 
-				.modal_area {
+				.bpsmb-modal_area {
 					margin-bottom: 40px;
 				}
 			}
 
-			.modal_area {
+			.bpsmb-modal_area {
 				position: relative;
 				margin: auto;
 				background: #fff;
@@ -137,7 +137,7 @@ $primaryColor: #4527a4;
 					cursor: pointer;
 				}
 
-				.closeIcon {
+				.bpsmb-closeIcon {
 					position: absolute;
 					inset-inline-end: 15px;
 					top: 15px;
@@ -145,73 +145,13 @@ $primaryColor: #4527a4;
 					z-index: 9999;
 					line-height: 0;
 
-					// Pro: corner positions.
-					&.closePos-tr { inset-inline-end: 15px; inset-inline-start: auto; top: 15px; bottom: auto; }
-					&.closePos-tl { inset-inline-start: 15px; inset-inline-end: auto; top: 15px; bottom: auto; }
-					&.closePos-br { inset-inline-end: 15px; inset-inline-start: auto; bottom: 15px; top: auto; }
-					&.closePos-bl { inset-inline-start: 15px; inset-inline-end: auto; bottom: 15px; top: auto; }
-
-					// Pro: pull the icon just outside the modal box.
-					&.closeOutside {
-						&.closePos-tr, &.closePos-br { inset-inline-end: -14px; }
-						&.closePos-tl, &.closePos-bl { inset-inline-start: -14px; }
-						&.closePos-tr, &.closePos-tl { top: -14px; }
-						&.closePos-br, &.closePos-bl { bottom: -14px; }
-					}
-
 					&:focus {
 						outline: 1px dotted currentColor;
-					}
-
-					.closeImg {
-						display: block;
-						width: auto;
-						height: auto;
-						max-width: 40px;
-						max-height: 40px;
-					}
-				}
-
-				// Pro: marketing countdown timer.
-				.bpsmbTimer {
-					display: flex;
-					gap: 10px;
-					justify-content: center;
-					flex-wrap: wrap;
-					margin: 16px 0 4px;
-
-					&.bpsmbTimer-ended {
-						font-weight: 600;
-						opacity: 0.85;
-					}
-
-					.bpsmbTimerUnit {
-						display: flex;
-						flex-direction: column;
-						align-items: center;
-						min-width: 54px;
-						padding: 8px 10px;
-						border-radius: 8px;
-						background: rgba(0, 0, 0, 0.06);
-					}
-
-					.bpsmbTimerNum {
-						font-size: 22px;
-						font-weight: 700;
-						line-height: 1.1;
-						font-variant-numeric: tabular-nums;
-					}
-
-					.bpsmbTimerLabel {
-						font-size: 11px;
-						text-transform: uppercase;
-						letter-spacing: 0.04em;
-						opacity: 0.7;
 					}
 				}
 			}
 
-			&.isVisible .modal_area {
+			&.bpsmb-isVisible .bpsmb-modal_area {
 
 				&.bpsmbAnim-fade {
 					opacity: 1;
@@ -232,7 +172,7 @@ $primaryColor: #4527a4;
 
 	.bpsmb_modal_main_area {
 
-		.modal_area {
+		.bpsmb-modal_area {
 
 			&.bpsmbAnim-slideDown,
 			&.bpsmbAnim-slideLeft,
@@ -269,7 +209,7 @@ $primaryColor: #4527a4;
 			}
 		}
 
-		&.isVisible .modal_area {
+		&.bpsmb-isVisible .bpsmb-modal_area {
 
 			&.bpsmbAnim-slideDown,
 			&.bpsmbAnim-slideLeft,
@@ -293,7 +233,7 @@ $primaryColor: #4527a4;
 		/* Slide-in corner */
 		&.bpsmbMode-slidein {
 
-			.modal_area {
+			.bpsmb-modal_area {
 				margin: 20px;
 				max-width: calc(100% - 40px);
 			}
@@ -330,7 +270,7 @@ $primaryColor: #4527a4;
 				align-items: flex-end;
 			}
 
-			.modal_area {
+			.bpsmb-modal_area {
 				max-width: 100%;
 				margin: 0;
 				display: flex;
@@ -350,7 +290,7 @@ $primaryColor: #4527a4;
 			align-items: stretch;
 			justify-content: stretch;
 
-			.modal_area {
+			.bpsmb-modal_area {
 				max-width: 100%;
 				height: 100%;
 				margin: 0;

@@ -14,6 +14,13 @@ const VISITED_KEY = 'bpsmb_visited';
 
 let visitedMarked = false;
 
+// Mark the browser as a returning visitor for future page loads, once per page.
+const rememberVisit = () => {
+	if (visitedMarked) return;
+	visitedMarked = true;
+	try { localStorage.setItem(VISITED_KEY, '1'); } catch (e) { /* storage disabled */ }
+};
+
 const currentDevice = () => {
 	const w = window.innerWidth;
 	if (w <= 576) return 'mobile';
@@ -43,6 +50,13 @@ const readCap = EleId => {
 };
 
 export const canDisplay = (rules = {}, EleId) => {
+	// The browser is only marked as visited for a modal that uses the visitor rule.
+	const visitor = rules?.visitor || 'all';
+	const markVisited = pass => {
+		if ('all' !== visitor) rememberVisit();
+		return pass;
+	};
+
 	// Device visibility
 	const devices = rules?.devices || {};
 	if (false === devices[currentDevice()]) return markVisited(false);
@@ -56,7 +70,6 @@ export const canDisplay = (rules = {}, EleId) => {
 	}
 
 	// New vs returning visitor (read before marking)
-	const visitor = rules?.visitor || 'all';
 	if ('all' !== visitor) {
 		let hasVisited = false;
 		try { hasVisited = !!localStorage.getItem(VISITED_KEY); } catch (e) { hasVisited = false; }
@@ -77,15 +90,6 @@ export const canDisplay = (rules = {}, EleId) => {
 	if (rules?.capEnable && readCap(EleId).shown >= (rules?.capCount || 1)) return markVisited(false);
 
 	return markVisited(true);
-};
-
-// Mark the browser as a returning visitor for future page loads, once per page.
-const markVisited = pass => {
-	if (!visitedMarked) {
-		visitedMarked = true;
-		try { localStorage.setItem(VISITED_KEY, '1'); } catch (e) { /* storage disabled */ }
-	}
-	return pass;
 };
 
 export const recordImpression = (rules = {}, EleId) => {

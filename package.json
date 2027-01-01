@@ -1,6 +1,6 @@
 {
 	"name": "smart-modal",
-	"version": "1.4.2",
+	"version": "1.4.3",
 	"description": "Modal builder block. Create popup/modal easily.",
 	"author": "bPlugins",
 	"license": "GPL-3.0-or-later",
@@ -12,30 +12,29 @@
 		"lint:js": "wp-scripts lint-js",
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
+		"clean:cache": "rm -rf node_modules/.cache/babel-loader languages/smart-modal-js.pot",
 		"build": "wp-scripts build --webpack-copy-php",
-		"i18n-pot": "wp i18n make-pot . languages/smart-modal.pot --exclude=\"src\" && cp ./languages/smart-modal.pot ./languages/smart-modal-en_US.po",
-		"i18n-json": "wp i18n make-json languages/ --no-purge",
-		"i18n-mo": "wp i18n make-mo languages/",
-		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js smart-modal build/index.js build/view.js build/admin-dashboard.js && wp i18n make-pot . languages/smart-modal.pot --exclude=\"src,tools\" --merge=languages/smart-modal-js.pot && node tools/prune-pot.js languages/smart-modal.pot build/index.js build/view.js build/admin-dashboard.js && rm -f languages/smart-modal-js.pot",
+		"i18n": "npm run i18n-pot",
 		"find-ds": "find . -name '.DS_Store' -delete",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"zip": "npm run build && npm run i18n && npm run find-ds && rm -f smart-modal.zip && cd .. && zip -r smart-modal/smart-modal.zip smart-modal/smart-modal.php smart-modal/shortcode smart-modal/includes smart-modal/assets smart-modal/build smart-modal/languages smart-modal/vendor smart-modal/readme.txt -x '*/.DS_Store' '*.map'"
+		"zip": "npm run clean:cache && npm run build && npm run i18n && npm run find-ds && rm -f smart-modal.zip && cd .. && zip -r smart-modal/smart-modal.zip smart-modal/smart-modal.php smart-modal/uninstall.php smart-modal/shortcode smart-modal/includes smart-modal/assets smart-modal/build smart-modal/languages smart-modal/vendor smart-modal/readme.txt -x '*/.DS_Store' '*.map'"
 	},
 	"dependencies": {
-		"@wordpress/components": "^29.0.0",
-		"immer": "^10.1.1",
-		"react-ace": "^13.0.0",
-		"react-dom": "^19.2.8",
-		"react-justified-grid": "^1.0.0",
-		"react-responsive-masonry": "^2.3.0",
-		"react-router-dom": "^7.18.1",
-		"react-sortable-hoc": "^2.0.0",
-		"react-toastify": "^10.0.6",
-		"select-pure": "^0.6.2",
-		"swiper": "^11.1.9"
+		"immer": "11.2.26",
+		"react-router-dom": "7.18.8"
 	},
 	"devDependencies": {
+		"@dnd-kit/core": "6.3.1",
+		"@dnd-kit/modifiers": "9.0.0",
+		"@dnd-kit/sortable": "10.0.0",
+		"@dnd-kit/utilities": "3.2.2",
+		"@wordpress/babel-plugin-makepot": "6.30.0",
 		"@wordpress/scripts": "^27.9.0",
-		"eslint-webpack-plugin": "^4.2.0"
+		"ace-builds": "1.45.2",
+		"eslint-webpack-plugin": "^4.2.0",
+		"react": "^18.3.1",
+		"react-ace": "15.0.0",
+		"react-dom": "^18.3.1"
 	}
 }

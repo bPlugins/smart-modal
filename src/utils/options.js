@@ -106,23 +106,6 @@ export const barPositionOpt = [
 	{ label: __('Bottom', 'smart-modal'), value: 'bottom' }
 ];
 
-export const closePositionOpt = [
-	{ label: __('Top Right', 'smart-modal'), value: 'tr' },
-	{ label: __('Top Left', 'smart-modal'), value: 'tl' },
-	{ label: __('Bottom Right', 'smart-modal'), value: 'br' },
-	{ label: __('Bottom Left', 'smart-modal'), value: 'bl' }
-];
-
-export const closeSourceOpt = [
-	{ label: __('Default icon', 'smart-modal'), value: 'default' },
-	{ label: __('Custom image', 'smart-modal'), value: 'image' }
-];
-
-export const countdownModeOpt = [
-	{ label: __('Evergreen (per visitor)', 'smart-modal'), value: 'evergreen' },
-	{ label: __('Fixed deadline', 'smart-modal'), value: 'fixed' }
-];
-
 export const sizePresetOpt = [
 	{ label: __('Custom (use width above)', 'smart-modal'), value: 'custom' },
 	{ label: __('Small', 'smart-modal'), value: 'small' },

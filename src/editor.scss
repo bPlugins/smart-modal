@@ -1,14 +1,3 @@
-$primaryColor: #4527a4;
-
-.bBlocksInspectorInfo {
-	padding: 6px;
-
-	a {
-		text-decoration: none;
-		font-weight: bold;
-	}
-}
-
 .bpsmbHelp {
 	margin: 0 0 12px;
 	font-size: 12px;
@@ -32,7 +21,7 @@ $primaryColor: #4527a4;
 // `.bPlPanelBody .components-base-control { margin-bottom: 0 !important }`
 // (specificity 0,2,0 + !important). To restore the gap we need a higher-
 // specificity !important rule: panel scope + doubled class = 0,3,0.
-.bpsmbPanelBody .mb20.mb20 {
+.bpsmbPanelBody .bPlMB20.bPlMB20 {
 	margin-bottom: 20px !important;
 }
 
@@ -93,19 +82,6 @@ $primaryColor: #4527a4;
 		content: none;
 	}
 
-	.labelPro {
-		margin-left: 0;
-		flex: 0 0 auto;
-		padding: 2px 6px;
-		border-radius: 4px;
-		background: #ff7a00;
-		color: #fff;
-		font-size: 10px;
-		font-weight: 700;
-		line-height: 1.2;
-		text-transform: uppercase;
-	}
-
 	input[type="text"],
 	input[type="number"],
 	input[type="datetime-local"],
@@ -121,67 +97,7 @@ $primaryColor: #4527a4;
 	}
 }
 
-// Locked (Pro) panel: crown badge in the header, soft card around the upsell.
-.bpsmbProPanel {
-
-	.components-panel__body-title .bPlBadge {
-		border-radius: 4px;
-		pointer-events: none;
-	}
-
-	.bPlPremiumPanel {
-		margin: 4px 0;
-		padding: 20px 14px 18px;
-		border: 1px solid #ffe2c4;
-		border-radius: 10px;
-		background: linear-gradient(180deg, #fff8f1 0%, #fff 70%);
-
-		h3 {
-			margin-top: 0;
-			font-size: 16px;
-			line-height: 1.45;
-		}
-
-		p {
-			font-size: 13px;
-			margin-bottom: 18px;
-		}
-
-		.bPlButton {
-			justify-content: center;
-			gap: 6px;
-			padding: 8px 20px;
-			border-radius: 6px;
-			font-weight: 600;
-			box-shadow: 0 4px 12px rgba(255, 122, 0, 0.25);
-			transition: transform .2s ease, box-shadow .2s ease;
-
-			&:hover {
-				transform: translateY(-1px);
-				box-shadow: 0 6px 16px rgba(255, 122, 0, 0.35);
-			}
-
-			svg {
-				width: 14px;
-				height: 14px;
-				fill: currentColor;
-			}
-		}
-	}
-}
-
-// Inline Pro notice inside a free panel — links to the dashboard pricing tab.
-.bpsmbProNotice {
-	margin-bottom: 20px;
-
-	a {
-		font-weight: 600;
-		color: #ff7a00;
-		text-decoration: none;
-		white-space: nowrap;
-
-		&:hover {
-			text-decoration: underline;
-		}
-	}
+// The one line about Pro, at the end of the Trigger tab.
+.bpsmbMore {
+	padding: 16px;
 }

@@ -1,26 +1,2230 @@
-# Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# Copyright (C) 2027 bPlugins
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Smart Modal 1.4.2\n"
+"Project-Id-Version: Smart Modal – Create Custom Popups with Trigger Options 1.4.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smart-modal\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T05:39:59+00:00\n"
+"POT-Creation-Date: 2027-01-01T13:05:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: smart-modal\n"
 
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "Compare"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "See what Pro adds to the free plugin."
+msgstr ""
+
+#. %d: Number of Pro-only features.
+#. translators: %d: Number of Pro-only features.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:9
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d: Annual savings percentage.
+#. translators: %d: Annual savings percentage.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+#: build/admin-dashboard.js:10
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "forever"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "You Already Have It"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Get Pro →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Filter features…"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Clear filter"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:14
+msgid "Free"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:14
+msgid "Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "No features match your search."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Pro only"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Included"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Not included"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+#: build/admin-dashboard.js:8
+msgid "Monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+#: build/admin-dashboard.js:8
+msgid "Yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+#: build/admin-dashboard.js:8
+msgid "Lifetime"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "one-time"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "bBlocks enhances the Gutenberg editor with over 60 custom blocks for layout, content, and design, turning it into a powerful WordPress page builder."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "WooCommerce 3D product viewer and 3D model viewer with free AR. Rotate, zoom, place in room. GLB, glTF, OBJ, STL. Block, Elementor, shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Responsive HTML5 video player for WordPress. Embed MP4, WebM, OGG, YouTube & Vimeo with shortcodes or blocks – customizable, fast, SEO-friendly."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Embed PDF files in WordPress with a responsive PDF viewer, flipbook, shortcode and Gutenberg block, plus print, download and view analytics."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Maximize your WordPress site's potential with our versatile HTML5 Audio Player plugin. Seamlessly play .mp3, .wav, .ogg, and more audio files."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Embed PDF, Word, Excel & PowerPoint in WordPress. PDF viewer, 3D flipbook and document library with Gutenberg block & Elementor widget."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Create responsive image and content carousels in Gutenberg. Captions, autoplay, effects, navigation – build elegant sliders with no code."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:10
+msgid "Responsive sliders from images, posts, WooCommerce, videos, feeds or blocks — 50+ templates and AI styling. Block editor & shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:11
+msgid "Activate in Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:11
+msgid "View & Install"
+msgstr ""
+
+#. %s: Number of active installations, e.g. 20k.
+#. translators: %s: Number of active installations, e.g. 20k.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:12
+#, js-format
+msgid "%s+ active installs"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:11
+#: build/admin-dashboard.js:12
+msgid "Active"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:12
+msgid "Made by bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:12
+msgid "Discover more plugins from our team"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:12
+msgid "Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:12
+msgid "Search plugins…"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:12
+msgid "Clear search"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:12
+msgid "Sort by"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:12
+msgid "Popular"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:12
+msgid "Top Rated"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:12
+msgid "A–Z"
+msgstr ""
+
+#. %d: Number of plugins. <search /> is replaced with the search term.
+#. translators: %d: Number of plugins. <search /> is replaced with the search term.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:13
+#, js-format
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d: Number of plugins.
+#. translators: %d: Number of plugins.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+#, js-format
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "No plugins match"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Try a different keyword."
+msgstr ""
+
+#. %s: Plugin rating, e.g. 4.5.
+#. translators: %s: Plugin rating, e.g. 4.5.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:11
+#, js-format
+msgid "%s out of 5"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+#: build/admin-dashboard.js:14
+msgid "Pricing"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "14 days money back"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Plugins updates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "On every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Priority support"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Secure checkout"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:6
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "Single Site"
+msgstr ""
+
+#. %d: Number of sites.
+#. translators: %d: Number of sites.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:6
+#, js-format
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:6
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:6
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:6
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:6
+msgid "Most Popular"
+msgstr ""
+
+#. %s: Price per site.
+#. translators: %s: Price per site.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:7
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:7
+msgid "Use on every site you build."
+msgstr ""
+
+#. %s: Monthly equivalent price.
+#. translators: %s: Monthly equivalent price.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+#, js-format
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+#: build/admin-dashboard.js:14
+msgid "Buy Now"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "No plans available right now."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:8
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:5
+msgid "/yr"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#. %s: Getting started tab label.
+#. translators: %s: Getting started tab label.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+#, js-format
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:3
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:3
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Request a Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:4
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:3
+msgid "Read Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:3
+msgid "View Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Plugin active"
+msgstr ""
+
+#. %s: Plugin name.
+#. translators: %s: Plugin name.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#. %s: Current user's first name.
+#. translators: %s: Current user's first name.
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:3
+#, js-format
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:3
+msgid "Watch the quick start video (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:3
+msgid "Free Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:3
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/index.js:1
+msgid "Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Width"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scroll"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Default"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image"
+msgstr ""
+
+#. %d: Button number.
+#: build/index.js:1
+msgid "Button %d"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button Group"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "top"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "right"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "bottom"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "left"
+msgstr ""
+
+#: build/index.js:1
+msgid "horizontal"
+msgstr ""
+
+#: build/index.js:1
+msgid "vertical"
+msgstr ""
+
+#: build/index.js:1
+msgid "Reset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Options"
+msgstr ""
+
+#: build/index.js:1
+msgid "Palette"
+msgstr ""
+
+#: build/index.js:1
+msgid "Global Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Colors:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Desktop"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tablet"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mobile"
+msgstr ""
+
+#: build/index.js:1
+msgid "Replace"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shadow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Horizontal Offset:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Vertical Offset:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blur:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blur cannot be negative value!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Spreed:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shadow Inset?"
+msgstr ""
+
+#: build/index.js:1
+msgid "Insert"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duplicate"
+msgstr ""
+
+#: build/index.js:1
+msgid "Loading..."
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Normal"
+msgstr ""
+
+#: build/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add New Shadow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shadow:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/index.js:1
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/index.js:1
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Load Google Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Weight:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Size:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Style:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Transform:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Height:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Typography:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Capitalize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Uppercase"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lowercase"
+msgstr ""
+
+#: build/index.js:1
+msgid "Underline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Through"
+msgstr ""
+
+#: build/index.js:1
+msgid "Italic"
+msgstr ""
+
+#: build/index.js:1
+msgid "Oblique"
+msgstr ""
+
+#: build/index.js:1
+msgid "Primary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Buttons, links, active states"
+msgstr ""
+
+#: build/index.js:1
+msgid "Secondary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover states, badges"
+msgstr ""
+
+#: build/index.js:1
+msgid "On Primary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text on Primary and Secondary"
+msgstr ""
+
+#: build/index.js:1
+msgid "Heading"
+msgstr ""
+
+#: build/index.js:1
+msgid "Titles and headings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Body text, excerpts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Muted"
+msgstr ""
+
+#: build/index.js:1
+msgid "Meta text, icons, captions"
+msgstr ""
+
+#: build/index.js:1
+msgid "Surface"
+msgstr ""
+
+#: build/index.js:1
+msgid "Chips, date badges, light panels"
+msgstr ""
+
+#: build/index.js:1
+msgid "Border"
+msgstr ""
+
+#: build/index.js:1
+msgid "Borders, lines, dividers"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Double"
+msgstr ""
+
+#: build/index.js:1
+msgid "Groove"
+msgstr ""
+
+#: build/index.js:1
+msgid "Inset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Outset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ridge"
+msgstr ""
+
+#: build/index.js:1
+msgid "All Sides"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rose Pink"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sky Blue"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/index.js:1
+msgid "Emerald Green"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lavender Red"
+msgstr ""
+
+#: build/index.js:1
+msgid "Violet Purple"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hidden"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visible"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "Modal Content"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add any Gutenberg blocks inside the modal in the editor canvas."
+msgstr ""
+
+#: build/index.js:1
+msgid "Use the built-in title and rich-text description."
+msgstr ""
+
+#: build/index.js:1
+msgid "Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Trigger Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Trigger Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Full width"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Description"
+msgstr ""
+
+#: build/index.js:1
+msgid "The text editor is not available on this screen. You can use HTML here."
+msgstr ""
+
+#: build/index.js:1
+msgid "Presets"
+msgstr ""
+
+#: build/index.js:1
+msgid "Light"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dark"
+msgstr ""
+
+#: build/index.js:1
+msgid "Brand"
+msgstr ""
+
+#: build/index.js:1
+msgid "Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover Text Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover Background Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover Shadow:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Modal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Responsive"
+msgstr ""
+
+#: build/index.js:1
+msgid "Max Height"
+msgstr ""
+
+#: build/index.js:1
+msgid "Borders"
+msgstr ""
+
+#: build/index.js:1
+msgid "Radius"
+msgstr ""
+
+#: build/index.js:1
+msgid "Padding"
+msgstr ""
+
+#: build/index.js:1
+msgid "Out Side Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "In Side Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Close Icon Size"
+msgstr ""
+
+#: build/index.js:1
+msgid "Close Icon Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover Close Icon Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tag"
+msgstr ""
+
+#: build/index.js:1
+msgid "Typography"
+msgstr ""
+
+#: build/index.js:1
+msgid "Spacing Below Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "URL Parameter"
+msgstr ""
+
+#: build/index.js:1
+msgid "Works together with “Open Modal” above — that decides WHEN the modal opens, this only decides WHO gets to see it. So keep an automatic Open Modal type (Page Load, Time Delay, Scroll…); this box never opens the modal on its own."
+msgstr ""
+
+#: build/index.js:1
+msgid "Matches against the URL query string (the ?key=value part). Values that work:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Empty — show to everyone (no filter)."
+msgstr ""
+
+#: build/index.js:1
+msgid "show only if this parameter exists, any value."
+msgstr ""
+
+#: build/index.js:1
+msgid "show only when the value is exactly “facebook”."
+msgstr ""
+
+#: build/index.js:1
+msgid "Note: this reads the ?query string, not the #hash (that is the separate “URL Hash ID” field)."
+msgstr ""
+
+#: build/index.js:1
+msgid "When matched"
+msgstr ""
+
+#: build/index.js:1
+msgid "Schedule (campaign window)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Only show the modal between a start and end time. Must be toggled ON for the dates to take effect. Times use the visitor’s local browser time, not server time."
+msgstr ""
+
+#: build/index.js:1
+msgid "Start"
+msgstr ""
+
+#: build/index.js:1
+msgid "End"
+msgstr ""
+
+#: build/index.js:1
+msgid "Advanced"
+msgstr ""
+
+#: build/index.js:1
+msgid "Z-Index"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom CSS"
+msgstr ""
+
+#: build/index.js:1
+msgid "This CSS is saved but not applied, because the author of this post may not use unfiltered HTML."
+msgstr ""
+
+#: build/index.js:1
+msgid "Smart Modal Pro adds site-wide auto-display, page and user targeting, combined triggers, a countdown timer and a custom close icon."
+msgstr ""
+
+#: build/index.js:1
+msgid "Compare Free and Pro"
+msgstr ""
+
+#: build/index.js:1
+msgid "Trigger"
+msgstr ""
+
+#: build/index.js:1
+msgid "Open Modal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Controls WHEN the modal opens. Choose an automatic type (Page Load, Time Delay, Scroll, etc.) if you want it to open without a click — Display Rules below only filter WHO sees it, they never open the modal by themselves."
+msgstr ""
+
+#: build/index.js:1
+msgid "Delay (seconds)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scroll Depth (%)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Idle Time (seconds)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Element Selector"
+msgstr ""
+
+#: build/index.js:1
+msgid "CSS selector to watch, e.g. #footer or .pricing-table"
+msgstr ""
+
+#: build/index.js:1
+msgid "Click Target Selector"
+msgstr ""
+
+#: build/index.js:1
+msgid "Any existing element opens the modal, e.g. .menu-item-42 a or #buy-now"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show After N Page Views"
+msgstr ""
+
+#: build/index.js:1
+msgid "Time on Site (seconds)"
+msgstr ""
+
+#: build/index.js:1
+msgid "The modal opens when the visitor moves the mouse to leave through the top of the page (desktop)."
+msgstr ""
+
+#: build/index.js:1
+msgid "Show only once per session"
+msgstr ""
+
+#: build/index.js:1
+msgid "Applies to automatic triggers only. Shows once per browser tab session; closing the tab resets it. Manual clicks and #hash links always open."
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide trigger element"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide the button/link/image — modal will only open automatically."
+msgstr ""
+
+#: build/index.js:1
+msgid "URL Hash ID"
+msgstr ""
+
+#: build/index.js:1
+msgid "Optional deep-link. e.g. \"offer\" opens this modal when the URL ends with #offer (the hash, not a ?query). This is different from the URL Parameter rule below."
+msgstr ""
+
+#: build/index.js:1
+msgid "Animation & Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Animation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Animation Duration (ms)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Modal Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Close Behavior"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show close icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Close on overlay click"
+msgstr ""
+
+#: build/index.js:1
+msgid "Close on ESC key"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto Close (seconds, 0 = off)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show countdown"
+msgstr ""
+
+#: build/index.js:1
+msgid "Secondary Dismiss Button Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Optional. e.g. \"No, thanks\" — leave empty to hide."
+msgstr ""
+
+#: build/index.js:1
+msgid "Layout & Display Mode"
+msgstr ""
+
+#: build/index.js:1
+msgid "Display Mode"
+msgstr ""
+
+#: build/index.js:1
+msgid "Corner"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Size Preset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overlay Blur (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Floating trigger button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pin the trigger button to a screen corner."
+msgstr ""
+
+#: build/index.js:1
+msgid "Float Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Display Rules"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show on devices"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visitor"
+msgstr ""
+
+#: build/index.js:1
+msgid "Limit how often it shows"
+msgstr ""
+
+#: build/index.js:1
+msgid "Frequency cap. Counts how many times each visitor has seen the modal and pauses it after the limit. Stored in the browser — clearing site data or using a new browser resets the count."
+msgstr ""
+
+#: build/index.js:1
+msgid "Max times to show"
+msgstr ""
+
+#: build/index.js:1
+msgid "Then pause for (days)"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Close Modal"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "The setting could not be saved."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "When this is on, a font picked in a modal’s Typography settings is loaded from fonts.googleapis.com and fonts.gstatic.com. Google then receives the IP address and browser details of each visitor who opens a page with that modal. When it is off, nothing is loaded and the modal uses the font only if your theme or the visitor’s device has it."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Load Google Fonts"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "On"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Off"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Saving…"
+msgstr ""
+
 #. Plugin Name of the plugin
 #: smart-modal.php
-#: shortcode/admin-menu.php:23
-#: shortcode/admin-menu.php:24
-#: smart-modal/shortcode/admin-menu.php:23
-#: smart-modal/shortcode/admin-menu.php:24
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Smart Modal – Create Custom Popups with Trigger Options"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Add a New Modal"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Go to <strong>Smart Modal &rsaquo; Add New Modal</strong>. A modal post opens with the <strong>Smart Modal</strong> block ready to configure."
+msgstr ""
+
+#: shortcode/admin-menu.php:42
+#: shortcode/admin-menu.php:43
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Add New Modal"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "create modals, slide-ins, notification bars and fullscreen popups with the block editor or a shortcode, with triggers and display rules."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Choose Content & Type"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Set your content mode (<strong>Title & Text</strong> or <strong>Block Editor</strong>) and pick a display type — <strong>modal</strong>, <strong>notification bar</strong>, <strong>slide-in</strong>, or <strong>fullscreen</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Set Triggers & Rules"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Choose when the popup opens (<strong>click</strong>, <strong>page load</strong>, <strong>scroll depth</strong>, <strong>exit-intent</strong>, <strong>inactivity</strong>) and add display rules for targeting and frequency capping."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Click <strong>Publish</strong>. Your modal is now live on the front end according to the triggers and display rules you configured."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "ShortCode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Go to <strong>Smart Modal &rsaquo; Add New Modal</strong>, configure your popup, then publish."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "In the <strong>Smart Modal</strong> list table, the shortcode <code>[bpsmb-smart-modal id=POST_ID]</code> is shown for each modal. Click it to copy to clipboard."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Paste Anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Paste the shortcode (e.g. <code>[bpsmb-smart-modal id=123]</code>) into any post, page, or widget area using the <strong>Shortcode</strong> block."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Go to <strong>Smart Modal &rsaquo; Add New Modal</strong>, configure and publish. Copy the shortcode from the list table."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Add a Shortcode Widget"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Open the Elementor editor, search for the <strong>Shortcode</strong> widget, and drag it onto the canvas."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Enter & Preview"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Type <code>[bpsmb-smart-modal id=123]</code> into the widget field (replace <em>123</em> with your modal ID) and click <strong>Preview</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Theme / PHP"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Create a Modal"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Go to <strong>Smart Modal &rsaquo; Add New Modal</strong>, configure and publish. Note the modal ID shown in the list table."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "All Modals"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Open Your Template"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Open the theme template file where you want the popup to load — for example <code>header.php</code> or <code>footer.php</code>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Render via do_shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Add <code>&lt;?php echo do_shortcode('[bpsmb-smart-modal id=123]'); ?&gt;</code> in your template (replace <em>123</em> with your modal ID)."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Any block inside the modal, or a title and text"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Open on click, page load, time delay, scroll depth or exit-intent"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Open on inactivity, element in view, any element click, page views or time on site"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Display rules: device, new or returning visitors, URL parameter and schedule"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Frequency capping"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Centered modal, slide-in, notification bar and fullscreen"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Fade, slide, zoom, bounce and flip animations"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Button, text link, image or floating button as the trigger"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Auto-close with an optional countdown"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Style controls and Custom CSS for each block"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Shortcode for posts, pages, widgets, Elementor and PHP templates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "<strong>Site-wide Auto-Display</strong>: Show a modal automatically across your whole site — no shortcode or block placement needed."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "<strong>Page & Post Targeting</strong>: Include or exclude by specific page/post ID, post type, homepage, blog page, search, and 404 — all server-side."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "<strong>User Targeting</strong>: Show or hide popups by login status (logged-in / logged-out) and by specific user roles."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "<strong>Combine Multiple Triggers</strong>: Open on ANY of several triggers at once with OR logic (e.g. exit-intent OR 60% scroll)."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "<strong>Countdown Timer</strong>: Add urgency inside the modal — a fixed deadline or an evergreen per-visitor timer."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "<strong>Custom Close Icon</strong>: Move the close icon to any corner or just outside the box, and use your own image."
+msgstr ""
+
+#: shortcode/admin-menu.php:40
+#: shortcode/admin-menu.php:41
+#: build/index.js:1
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
 msgid "Smart Modal"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Popup"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Notification Bar"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Slide-in"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Fullscreen"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:14
+msgid "Popup Types"
+msgstr ""
+
+#: build/index.js:1
+msgid "P"
+msgstr ""
+
+#: build/index.js:1
+msgid "Div"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom (use width above)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Small"
+msgstr ""
+
+#: build/index.js:1
+msgid "Medium"
+msgstr ""
+
+#: build/index.js:1
+msgid "Large"
+msgstr ""
+
+#: build/index.js:1
+msgid "General"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style"
+msgstr ""
+
+#: build/index.js:1
+msgid "Classic (Title & Text)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Block Editor (any blocks)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Link"
+msgstr ""
+
+#: build/index.js:1
+msgid "H1"
+msgstr ""
+
+#: build/index.js:1
+msgid "Arrow Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "External Link"
+msgstr ""
+
+#: build/index.js:1
+msgid "Plus"
+msgstr ""
+
+#: build/index.js:1
+msgid "On Click"
+msgstr ""
+
+#: build/index.js:1
+msgid "H2"
+msgstr ""
+
+#: build/index.js:1
+msgid "On Page Load"
+msgstr ""
+
+#: build/index.js:1
+msgid "On Time Delay"
+msgstr ""
+
+#: build/index.js:1
+msgid "On Scroll Depth"
+msgstr ""
+
+#: build/index.js:1
+msgid "On Exit Intent"
+msgstr ""
+
+#: build/index.js:1
+msgid "On Inactivity"
+msgstr ""
+
+#: build/index.js:1
+msgid "When Element In View"
+msgstr ""
+
+#: build/index.js:1
+msgid "On Click of Any Element"
+msgstr ""
+
+#: build/index.js:1
+msgid "After N Page Views"
+msgstr ""
+
+#: build/index.js:1
+msgid "After Time on Site"
+msgstr ""
+
+#: build/index.js:1
+msgid "H3"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bounce"
+msgstr ""
+
+#: build/index.js:1
+msgid "H4"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip"
+msgstr ""
+
+#: build/index.js:1
+msgid "Center"
+msgstr ""
+
+#: build/index.js:1
+msgid "H5"
+msgstr ""
+
+#: build/index.js:1
+msgid "All Visitors"
+msgstr ""
+
+#: build/index.js:1
+msgid "New Visitors Only"
+msgstr ""
+
+#: build/index.js:1
+msgid "Returning Visitors Only"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show when matched"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide when matched"
+msgstr ""
+
+#: build/index.js:1
+msgid "H6"
+msgstr ""
+
+#: build/index.js:1
+msgid "Modal (centered)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide-in Corner"
 msgstr ""
 
 #. Description of the plugin
@@ -38,327 +2242,104 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: includes/admin-menu.php:29
-#: includes/admin-menu.php:30
-#: smart-modal.php:117
-#: smart-modal/includes/admin-menu.php:29
-#: smart-modal/includes/admin-menu.php:30
-#: smart-modal/smart-modal.php:112
+#: includes/admin-menu.php:60
+#: includes/admin-menu.php:61
+#: includes/Plugin.php:66
 msgid "Dashboard"
 msgstr ""
 
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/BFCMNotice.php:262
-#, php-format
-msgid "Smart Modal's Biggest Black Friday Sale is Live – Save %s!"
+#: includes/GoogleFonts.php:40
+msgid "Load the fonts picked in Smart Modal from Google Fonts."
 msgstr ""
 
-#: includes/BFCMNotice.php:267
-#: smart-modal/includes/BFCMNotice.php:274
-msgid "The biggest deal of the year just arrived early! This is your once-a-year opportunity to upgrade to Smart Modal Pro at an exclusive price. Unlock advanced page targeting, site-wide popups, exit-intent triggers, and everything you need to boost conversions!"
+#: includes/Plugin.php:65
+msgid "Go Pro"
 msgstr ""
 
-#: includes/BFCMNotice.php:270
-#: smart-modal/includes/BFCMNotice.php:277
-msgid "Page & User Targeting"
+#: includes/Plugin.php:79
+msgid "FAQs"
 msgstr ""
 
-#: includes/BFCMNotice.php:271
-#: smart-modal/includes/BFCMNotice.php:278
-msgid "Site-wide Auto-Display"
-msgstr ""
-
-#: includes/BFCMNotice.php:272
-#: smart-modal/includes/BFCMNotice.php:279
-msgid "Exit-Intent & Multi-Triggers"
-msgstr ""
-
-#: includes/BFCMNotice.php:273
-#: smart-modal/includes/BFCMNotice.php:280
-msgid "Countdown Urgency Timers"
-msgstr ""
-
-#: includes/BFCMNotice.php:280
-#: smart-modal/includes/BFCMNotice.php:287
-msgid "Unlock PRO Features →"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/Deal.php:47
-#, php-format
-msgid "up to %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/Deal.php:49
-#, php-format
-msgid "%d%%"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/Deal.php:65
-#, php-format
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/Deal.php:67
-#, php-format
-msgid "%d%% OFF"
-msgstr ""
-
-#: includes/Deal.php:71
-msgid "Black Friday Deal"
-msgstr ""
-
-#: includes/Deal.php:72
-msgid "Black Friday"
-msgstr ""
-
-#: shortcode/admin-menu.php:25
-#: shortcode/admin-menu.php:26
-#: smart-modal/shortcode/admin-menu.php:25
-#: smart-modal/shortcode/admin-menu.php:26
-msgid "Add New Modal"
-msgstr ""
-
-#: shortcode/admin-menu.php:27
-#: smart-modal/shortcode/admin-menu.php:27
+#: shortcode/admin-menu.php:44
 msgid "Edit"
 msgstr ""
 
-#: shortcode/admin-menu.php:28
-#: smart-modal/shortcode/admin-menu.php:28
+#: shortcode/admin-menu.php:45
 msgid "New"
 msgstr ""
 
-#: shortcode/admin-menu.php:29
-#: smart-modal/shortcode/admin-menu.php:29
+#: shortcode/admin-menu.php:46
 msgid "View"
 msgstr ""
 
-#: shortcode/admin-menu.php:30
-#: smart-modal/shortcode/admin-menu.php:30
+#: shortcode/admin-menu.php:47
 msgid "Publish Modal"
 msgstr ""
 
-#: shortcode/admin-menu.php:31
-#: smart-modal/shortcode/admin-menu.php:31
+#: shortcode/admin-menu.php:48
 msgid "Update Modal"
 msgstr ""
 
-#: shortcode/admin-menu.php:32
-#: smart-modal/shortcode/admin-menu.php:32
+#: shortcode/admin-menu.php:49
 msgid "Modal trashed"
 msgstr ""
 
-#: shortcode/admin-menu.php:33
-#: smart-modal/shortcode/admin-menu.php:33
+#: shortcode/admin-menu.php:50
 msgid "Search"
 msgstr ""
 
-#: shortcode/admin-menu.php:34
-#: smart-modal/shortcode/admin-menu.php:34
+#: shortcode/admin-menu.php:51
 msgid "Sorry, we couldn't find the that you are looking for."
 msgstr ""
 
-#: shortcode/admin-menu.php:105
-#: smart-modal/shortcode/admin-menu.php:105
+#: shortcode/admin-menu.php:138
 msgid "Shortcode"
 msgstr ""
 
-#: shortcode/admin-menu.php:106
-#: smart-modal/shortcode/admin-menu.php:106
+#: shortcode/admin-menu.php:139
 msgid "Date"
 msgstr ""
 
-#: shortcode/admin-menu.php:120
-#: smart-modal/shortcode/admin-menu.php:120
-#: assets/js/admin.js:10
-#: smart-modal/assets/js/admin.js:10
+#: shortcode/admin-menu.php:158
+#: assets/js/admin.js:12
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: smart-modal.php:102
-#: smart-modal/smart-modal.php:99
-msgid "Go Pro!"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: smart-modal.php:111
-#, php-format
-msgid "Get Pro Now and Save %s in this BFCM!"
-msgstr ""
-
-#: smart-modal.php:124
-#: smart-modal/smart-modal.php:119
-msgid "Docs & FAQs"
-msgstr ""
-
-#: smart-modal.php:125
-#: smart-modal/smart-modal.php:120
-#: build/admin-dashboard.js:2
-#: smart-modal/build/admin-dashboard.js:2
-msgid "Demos"
-msgstr ""
-
-#: smart-modal/includes/BFCMNotice.php:271
-msgid "Smart Modal's Biggest Black Friday Sale is Live – Up to 45% OFF!"
-msgstr ""
-
-#: smart-modal/smart-modal.php:108
-msgid "Black Friday: Save 45%!"
-msgstr ""
-
-#: assets/js/admin.js:8
-#: smart-modal/assets/js/admin.js:8
+#: assets/js/admin.js:10
 msgid "Copied Successfully!"
 msgstr ""
 
-#: build/admin-dashboard.js:2
-#: smart-modal/build/admin-dashboard.js:2
-msgid "Welcome"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: smart-modal/build/admin-dashboard.js:2
-msgid "Pricing"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: smart-modal/build/admin-dashboard.js:2
-msgid "Feature Comparison"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: smart-modal/build/admin-dashboard.js:2
-msgid "Our Plugins"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock site-wide auto-display, page and user targeting, countdown timers and WooCommerce triggers."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Site-wide auto-display"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Show a popup on the pages you pick, no shortcode needed"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Page targeting"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Include or exclude the homepage, posts, pages, post types, search, 404 or IDs"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "User targeting"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Show it by login status and user role"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Countdown timer"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "A fixed deadline, or an evergreen timer for each visitor"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "WooCommerce triggers"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Open on cart total, add to cart, or when leaving the cart"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Email list sync"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Send sign-ups to Mailchimp, MailerLite, Brevo or ConvertKit"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#, js-format
-msgid "Sale ends %s. Prices are in USD."
-msgstr ""
-
-#: build/view.js:1
-#: smart-modal/build/view.js:1
-msgid "This offer has expired."
-msgstr ""
-
-#: build/view.js:1
-#: smart-modal/build/view.js:1
-msgid "Days"
-msgstr ""
-
-#: build/view.js:1
-#: smart-modal/build/view.js:1
-msgid "Hrs"
-msgstr ""
-
-#: build/view.js:1
-#: smart-modal/build/view.js:1
-msgid "Min"
-msgstr ""
-
-#: build/view.js:1
-#: smart-modal/build/view.js:1
-msgid "Sec"
-msgstr ""
-
 #: build/block.json
-#: smart-modal/build/block.json
 msgctxt "block title"
 msgid "Smart Modal"
 msgstr ""
 
 #: build/block.json
-#: smart-modal/build/block.json
 msgctxt "block description"
 msgid "Modal builder block. Create popup/modal easily."
 msgstr ""
 
 #: build/block.json
-#: smart-modal/build/block.json
 msgctxt "block keyword"
 msgid "modal"
 msgstr ""
 
 #: build/block.json
-#: smart-modal/build/block.json
 msgctxt "block keyword"
 msgid "popup"
 msgstr ""
 
 #: build/block.json
-#: smart-modal/build/block.json
 msgctxt "block keyword"
 msgid "block"
 msgstr ""
 
 #: build/block.json
-#: smart-modal/build/block.json
 msgctxt "block keyword"
 msgid "content"
 msgstr ""
 
 #: build/block.json
-#: smart-modal/build/block.json
 msgctxt "block keyword"
 msgid "smart"
 msgstr ""

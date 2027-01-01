@@ -11,8 +11,8 @@ const Button = ({ attributes, EleId, storeKey = EleId, innerContent = null, isEd
 
 	const storageKey = `bpsmb_shown_${storeKey || 'bpsmb'}`;
 
-	// Evaluate targeting / display rules exactly once (canDisplay has a
-	// one-time "mark visited" side effect, so it must not run every render).
+	// Evaluate the display rules exactly once (canDisplay may have a one-time
+	// "mark visited" side effect, so it must not run every render).
 	const allowedRef = useRef(null);
 	if (null === allowedRef.current) {
 		allowedRef.current = isEditor ? true : canDisplay(displayRules, storeKey);
@@ -33,18 +33,12 @@ const Button = ({ attributes, EleId, storeKey = EleId, innerContent = null, isEd
 	}
 
 	// Auto triggers (page load, delay, scroll, exit-intent, inactivity, in-view,
-	// custom selector, page-view count, time-on-site). Pro: `trigger.combine` adds
-	// extra trigger types so ANY of them (OR logic) opens the modal. Disabled in
-	// the editor so authoring never opens the modal unexpectedly.
+	// custom selector, page-view count, time-on-site). Disabled in the editor so
+	// authoring never opens the modal unexpectedly.
 	useEffect(() => {
 		if (isEditor || !allowed) return;
 
-		const extra = Array.isArray(trigger?.combine) ? trigger.combine : [];
-		const types = [...new Set([trigger?.type || 'click', ...extra])].filter(t => t && 'click' !== t);
-		if (!types.length) return;
-
-		const cleanups = types.map(t => setupTrigger({ ...trigger, type: t }, openModal));
-		return () => cleanups.forEach(fn => fn && fn());
+		return setupTrigger(trigger, openModal);
 	}, []);
 
 	// URL hash deep-link trigger (independent of trigger type)
@@ -63,11 +57,11 @@ const Button = ({ attributes, EleId, storeKey = EleId, innerContent = null, isEd
 	if (!allowed) return null;
 
 	const icon = button?.icon?.enable && btnIconMap[button?.icon?.name];
-	const iconEl = icon && <span className='btnIcon'>{icon}</span>;
+	const iconEl = icon && <span className='bpsmb-btnIcon'>{icon}</span>;
 
 	const triggerContent = <>
 		{icon && 'left' === button?.icon?.position && iconEl}
-		<span className='btnText'>{btnText}</span>
+		<span className='bpsmb-btnText'>{btnText}</span>
 		{icon && 'right' === button?.icon?.position && iconEl}
 	</>;
 
@@ -80,15 +74,15 @@ const Button = ({ attributes, EleId, storeKey = EleId, innerContent = null, isEd
 		{/* Trigger element */}
 		{showTrigger && <div className={`bpsmb_button_area${floatClass}`}>
 			{'image' === button?.type ?
-				(button?.image?.url && <img src={button.image.url} alt={button.image.alt || ''} className='btn btnImage' onClick={open} role='button' tabIndex={0} onKeyDown={(e) => { if ('Enter' === e.key || ' ' === e.key) { e.preventDefault(); open(); } }} />)
+				(button?.image?.url && <img src={button.image.url} alt={button.image.alt || ''} className='bpsmb-btn bpsmb-btnImage' onClick={open} role='button' tabIndex={0} onKeyDown={(e) => { if ('Enter' === e.key || ' ' === e.key) { e.preventDefault(); open(); } }} />)
 				: 'link' === button?.type ?
-					<a href='#' className='btn btnLink' onClick={(e) => { e.preventDefault(); open(); }}>{triggerContent}</a>
-					: <button onClick={open} className='btn'>{triggerContent}</button>
+					<a href='#' className='bpsmb-btn bpsmb-btnLink' onClick={(e) => { e.preventDefault(); open(); }}>{triggerContent}</a>
+					: <button onClick={open} className='bpsmb-btn'>{triggerContent}</button>
 			}
 		</div>}
 
 		{/* Modal */}
-		{modal && <Modal attributes={attributes} EleId={EleId} setModal={setModal} innerContent={innerContent} isEditor={isEditor} editorChildren={editorChildren} />}
+		{modal && <Modal attributes={attributes} setModal={setModal} innerContent={innerContent} isEditor={isEditor} editorChildren={editorChildren} />}
 
 	</div>
 }
