@@ -48,11 +48,12 @@ class BPSMB_Admin_Menu {
 					'item_updated'	=> __( 'Update Modal', 'smart-modal' ),
 					'item_trashed'  => __( 'Modal trashed', 'smart-modal' ),
 					'search_items'	=> __( 'Search', 'smart-modal' ),
-					'not_found'		=> __( 'Sorry, we couldn\'t find the that you are looking for.', 'smart-modal' ),
+					'not_found'		=> __( 'Sorry, we couldn\'t find the modal you are looking for.', 'smart-modal' ),
 				],
 				'public'				=> false,
 				'show_ui'				=> true,
 				'show_in_rest'			=> true,
+				'rest_controller_class'	=> BPSMB_REST_Controller::class,
 				'publicly_queryable'	=> false,
 				'exclude_from_search'	=> true,
 				'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- the menu icon, an SVG data URI.
@@ -88,7 +89,7 @@ class BPSMB_Admin_Menu {
 			case 'publish':
 				return $this->displayContent( $post );
 			case 'private':
-				if ( current_user_can( 'read_private_posts' ) ) {
+				if ( current_user_can( 'read_post', $post_id ) ) {
 					return $this->displayContent( $post );
 				}
 				return '';
@@ -110,19 +111,30 @@ class BPSMB_Admin_Menu {
 	 * @param WP_Post $post Post.
 	 */
 	public function displayContent( $post ) {
+		// A modal that holds its own shortcode stops here.
+		static $open = [];
+		if ( isset( $open[ $post->ID ] ) ) {
+			return '';
+		}
+		$open[ $post->ID ] = true;
+
 		// Lets render.php give this modal a stable browser-storage key (its post ID).
 		$previous = isset( $GLOBALS['bpsmb_current_modal_id'] ) ? $GLOBALS['bpsmb_current_modal_id'] : 0;
 		$GLOBALS['bpsmb_current_modal_id'] = (int) $post->ID;
 		BPSMB_Custom_CSS::push( $post->ID );
 
-		$blocks = parse_blocks( $post->post_content );
+		// Embeds and shortcodes, in the order WordPress runs them for a post.
+		$embed  = $GLOBALS['wp_embed'];
+		$blocks = parse_blocks( $embed->autoembed( $embed->run_shortcode( $post->post_content ) ) );
 		$output = '';
 		foreach ( $blocks as $block ) {
 			if ( ! empty( $block['blockName'] ) ) {
 				$output .= render_block( $block );
 			}
 		}
+		$output = do_shortcode( shortcode_unautop( $output ) );
 
+		unset( $open[ $post->ID ] );
 		BPSMB_Custom_CSS::pop();
 		$GLOBALS['bpsmb_current_modal_id'] = $previous;
 		return $output;

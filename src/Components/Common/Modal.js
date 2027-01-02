@@ -5,6 +5,21 @@ import { safeHtml } from '../../utils/safeHtml';
 
 const TITLE_TAGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span'];
 
+// The page scrolls again when the last open modal is closed, in whatever order they close.
+let openModals = 0;
+let pageOverflow = '';
+const lockPage = () => {
+    if (!openModals) {
+        pageOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+    }
+    openModals++;
+    return () => {
+        openModals--;
+        if (!openModals) document.body.style.overflow = pageOverflow;
+    };
+};
+
 const Modal = ({ attributes, setModal, innerContent = null, editorChildren = null, isEditor = false }) => {
     const { content = {}, title = {}, modal: modalCfg = {}, closeIcon = {}, advanced = {}, contentSource = 'classic', layout = {} } = attributes;
     const isBlocks = 'blocks' === contentSource;
@@ -42,14 +57,36 @@ const Modal = ({ attributes, setModal, innerContent = null, editorChildren = nul
         return () => cancelAnimationFrame(raf);
     }, []);
 
+    // Give the focus back to what opened the modal
+    useEffect(() => {
+        if (isEditor) return;
+        const opener = document.activeElement;
+        return () => { if (document.body === document.activeElement) opener?.focus?.({ preventScroll: true }); }
+    }, []);
+
+    // Tab stays inside a modal that covers the page
+    const keepFocus = e => {
+        if ('Tab' !== e.key || isEditor || !isOverlayMode) return;
+        const items = [...modalRef.current.querySelectorAll('a[href], button, input, select, textarea, iframe, summary, audio[controls], video[controls], [tabindex]')].filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (!items.length) {
+            e.preventDefault();
+        } else if (e.shiftKey && (active === items[0] || active === modalRef.current)) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && active === last) {
+            e.preventDefault();
+            items[0].focus();
+        }
+    };
+
     // Focus modal + lock body scroll while open. Slide-in / notification-bar
     // modes are non-blocking, so the page must stay scrollable there.
     useEffect(() => {
         modalRef.current?.focus();
         if (isEditor || !isOverlayMode) return;
-        const original = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => { document.body.style.overflow = original; }
+        return lockPage();
     }, []);
 
     // Close on ESC key (front end only — ESC is used to deselect blocks in the editor)
@@ -103,7 +140,7 @@ const Modal = ({ attributes, setModal, innerContent = null, editorChildren = nul
                 }
             }}
         >
-            <div className={`bpsmb-modal_area ${animClass}`} role="dialog" aria-modal="true" aria-label={content?.title || ''} tabIndex={-1} ref={modalRef}>
+            <div className={`bpsmb-modal_area ${animClass}`} role="dialog" aria-modal={isOverlayMode ? 'true' : undefined} aria-label={content?.title || ''} tabIndex={-1} ref={modalRef} onKeyDown={keepFocus}>
                 {/* Close Icon */}
                 {false !== closeIcon?.show && (
                     <div

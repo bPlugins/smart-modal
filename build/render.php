@@ -16,8 +16,9 @@ $bpsmb_defaults = wp_list_pluck(
 $bpsmb_settings = BPSMB_SModal\BPSMB_Attributes::prepare( $attributes, $bpsmb_defaults );
 
 // Stable browser-storage key (frequency cap, show-once). The DOM id above is a
-// per-request counter, so a modal from the Smart Modal post type uses its post ID.
-$bpsmb_store_key = ! empty( $GLOBALS['bpsmb_current_modal_id'] ) ? 'bpsmb-modal-' . (int) $GLOBALS['bpsmb_current_modal_id'] : $bpsmb_id;
+// per-request counter, so a modal from the Smart Modal post type uses its post ID, and a block
+// in a page or template uses its settings: the same modal has the same key on every page.
+$bpsmb_store_key = ! empty( $GLOBALS['bpsmb_current_modal_id'] ) ? 'bpsmb-modal-' . (int) $GLOBALS['bpsmb_current_modal_id'] : 'bpsmb-block-' . substr( md5( (string) wp_json_encode( $attributes ) ), 0, 12 );
 $bpsmb_wrapper   = get_block_wrapper_attributes(
 	[
 		'id'             => $bpsmb_id,

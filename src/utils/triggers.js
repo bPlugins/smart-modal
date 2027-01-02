@@ -10,14 +10,16 @@
  * the page via module-level guards, so N modals never inflate the counts.
  */
 
+import { local, session } from './storage';
+
 // --- shared page-view counter (localStorage, persists across visits) ---
 let pvCounted = false;
 const getPageViews = () => {
 	const key = 'bpsmb_page_views';
-	let n = parseInt(localStorage.getItem(key) || '0', 10) || 0;
+	let n = parseInt(local.get(key) || '0', 10) || 0;
 	if (!pvCounted) {
 		n += 1;
-		try { localStorage.setItem(key, String(n)); } catch (e) { /* storage disabled */ }
+		local.set(key, String(n));
 		pvCounted = true;
 	}
 	return n;
@@ -30,11 +32,11 @@ const startSiteTimer = () => {
 	if (siteTimerStarted) return;
 	siteTimerStarted = true;
 	setInterval(() => {
-		const n = (parseInt(sessionStorage.getItem(siteTimeKey) || '0', 10) || 0) + 1;
-		try { sessionStorage.setItem(siteTimeKey, String(n)); } catch (e) { /* storage disabled */ }
+		const n = (parseInt(session.get(siteTimeKey) || '0', 10) || 0) + 1;
+		session.set(siteTimeKey, String(n));
 	}, 1000);
 };
-const getSiteSeconds = () => parseInt(sessionStorage.getItem(siteTimeKey) || '0', 10) || 0;
+const getSiteSeconds = () => parseInt(session.get(siteTimeKey) || '0', 10) || 0;
 
 export const setupTrigger = (trigger = {}, open) => {
 	const type = trigger?.type || 'click';
@@ -43,6 +45,18 @@ export const setupTrigger = (trigger = {}, open) => {
 		target.addEventListener(ev, fn, opts);
 		cleanups.push(() => target.removeEventListener(ev, fn, opts));
 	};
+
+	// Scroll, exit, inactivity and in-view fire again and again: they open the modal once per page view, so a visitor
+	// who closed it is left alone and counts once. A click on the chosen element always opens it.
+	if ('selector' !== type) {
+		const show = open;
+		let isDone = false;
+		open = () => {
+			if (isDone) return;
+			isDone = true;
+			show();
+		};
+	}
 
 	switch (type) {
 		case 'load':

@@ -33,8 +33,15 @@ const mount = el => {
 	</>);
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+const start = () => {
 	setGoogleFonts(true === window.bpsmbView?.googleFonts);
 
 	document.querySelectorAll('.wp-block-bpsmb-smart-modal-block').forEach(mount);
-});
+};
+
+// A speed plugin can run this file after the page is ready; the event never comes then.
+if ('loading' === document.readyState) {
+	document.addEventListener('DOMContentLoaded', start);
+} else {
+	start();
+}

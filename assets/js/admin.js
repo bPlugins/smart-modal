@@ -23,6 +23,3 @@ function bpsmbHandleShortcode(id) {
 		copySelection();
 	}
 }
-
-// The name used up to 1.4.2, kept for one release.
-window.bsbHandleShortcode = bpsmbHandleShortcode;

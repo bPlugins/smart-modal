@@ -14,8 +14,18 @@ const VISITED_KEY = 'bpsmb_visited';
 
 let visitedMarked = false;
 
+// Read once, before this page marks the browser: every modal on the page gets the same answer.
+let hadVisited = null;
+const hasVisitedBefore = () => {
+	if (null === hadVisited) {
+		try { hadVisited = !!localStorage.getItem(VISITED_KEY); } catch (e) { hadVisited = false; }
+	}
+	return hadVisited;
+};
+
 // Mark the browser as a returning visitor for future page loads, once per page.
 const rememberVisit = () => {
+	hasVisitedBefore();
 	if (visitedMarked) return;
 	visitedMarked = true;
 	try { localStorage.setItem(VISITED_KEY, '1'); } catch (e) { /* storage disabled */ }
@@ -71,8 +81,7 @@ export const canDisplay = (rules = {}, EleId) => {
 
 	// New vs returning visitor (read before marking)
 	if ('all' !== visitor) {
-		let hasVisited = false;
-		try { hasVisited = !!localStorage.getItem(VISITED_KEY); } catch (e) { hasVisited = false; }
+		const hasVisited = hasVisitedBefore();
 		if ('new' === visitor && hasVisited) return markVisited(false);
 		if ('returning' === visitor && !hasVisited) return markVisited(false);
 	}

@@ -12,6 +12,10 @@ extra_source() {
 	guard includes/Plugin.php "add_filter\( 'render_block_data', \[ \\\$this, 'checkAlign' \] \)" "the align value is no longer checked (1.4.3)"
 	# Google Fonts only after an administrator turns them on (1.4.3).
 	guard includes/GoogleFonts.php "'default'\s*=> false" "Google Fonts are no longer off by default (1.4.3)"
+	# Modals readable by visitors through the REST API, settings of an active copy deleted (1.4.4).
+	guard shortcode/admin-menu.php "'rest_controller_class'\s*=> BPSMB_REST_Controller::class" "visitors can read modals through the REST API again (1.4.4)"
+	guard includes/RestController.php "current_user_can\( get_post_type_object\( \\\$this->post_type \)->cap->edit_posts \)" "the REST API no longer asks for the right to edit modals (1.4.4)"
+	guard uninstall.php "basename\( BPSMB_DIR_PATH \) !== dirname\( WP_UNINSTALL_PLUGIN \)" "deleting an inactive copy removes settings of the active one again (1.4.4)"
 	# Opt-in through a crafted link (Freemius Lite 2.3.5).
 	guard vendor/freemius-lite/inc/FreemiusAdmin.php "wp_verify_nonce\(\\\$wpnonce, \\\$this->config->slug \. '_activate_new'\)" "the opt-in no longer checks its nonce (Freemius Lite 2.3.5)"
 }

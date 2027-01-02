@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The saved post is never changed.
  */
 class BPSMB_Attributes {
-	const COLOR_FUNCTION = '(?:rgb|hsl)a?|hwb|lab|lch|oklab|oklch|color|color-mix|var|calc';
+	const COLOR_FUNCTION = '(?:rgb|hsl)a?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|var|calc';
 	const LENGTH_UNIT    = 'px|em|rem|%|vh|vw|vmin|vmax|svh|lvh|dvh|svw|lvw|dvw|vi|vb|ch|ex|pt|pc|cm|mm|in';
 
 	/**
@@ -27,6 +27,17 @@ class BPSMB_Attributes {
 
 		if ( isset( $clean['advanced']['customCSS'] ) && ! BPSMB_Custom_CSS::isAllowed() ) {
 			$clean['advanced']['customCSS'] = '';
+		}
+
+		// The block.json texts are English. They are translated here as long as nobody changed them.
+		$texts = [
+			'btnText' => __( 'Open Modal', 'smart-modal' ),
+			'title'   => __( 'Modal Title', 'smart-modal' ),
+		];
+		foreach ( $texts as $key => $text ) {
+			if ( isset( $clean['content'][ $key ], $defaults['content'][ $key ] ) && $clean['content'][ $key ] === $defaults['content'][ $key ] ) {
+				$clean['content'][ $key ] = $text;
+			}
 		}
 
 		return $clean;
@@ -207,7 +218,6 @@ class BPSMB_Attributes {
 	private static function fields( $values, $rules, $defaults ) {
 		$clean = [];
 
-		// In the order the values were saved, as the padding is printed in that order.
 		foreach ( $values as $key => $value ) {
 			if ( ! isset( $rules[ $key ] ) ) {
 				continue;
@@ -283,7 +293,7 @@ class BPSMB_Attributes {
 	 * @param mixed $value Saved value.
 	 */
 	private static function number( $value ) {
-		return is_numeric( $value ) ? $value + 0 : ( '' === $value ? '' : null );
+		return is_numeric( $value ) && is_finite( $value + 0 ) ? $value + 0 : ( '' === $value ? '' : null );
 	}
 
 	/**
@@ -447,9 +457,10 @@ class BPSMB_Attributes {
 			return null;
 		}
 
-		$css = wp_strip_all_tags( self::text( $value ) );
+		$css = preg_replace( '/@import\b|expression\s*\(|javascript\s*:/i', '', self::text( $value ) );
 
-		return preg_replace( '/@import\b|expression\s*\(|javascript\s*:/i', '', $css );
+		// The < of a tag goes last, so nothing can end the <style> element. The < of "width <= 600px" stays.
+		return preg_replace( '#<+(?=[a-z/!?])#i', ' ', (string) $css );
 	}
 
 	/**

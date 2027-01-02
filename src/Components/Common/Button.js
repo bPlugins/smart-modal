@@ -3,6 +3,7 @@ import Modal from './Modal';
 import { btnIconMap } from '../../utils/icons';
 import { setupTrigger } from '../../utils/triggers';
 import { canDisplay, recordImpression } from '../../utils/displayRules';
+import { session } from '../../utils/storage';
 
 const Button = ({ attributes, EleId, storeKey = EleId, innerContent = null, isEditor = false, editorChildren = null }) => {
 	const [modal, setModal] = useState(false);
@@ -27,9 +28,9 @@ const Button = ({ attributes, EleId, storeKey = EleId, innerContent = null, isEd
 
 	// Auto-trigger opener, additionally honouring "show once per session".
 	const openModal = () => {
-		if (trigger?.showOnce && sessionStorage.getItem(storageKey)) return;
+		if (trigger?.showOnce && session.get(storageKey)) return;
 		open();
-		if (trigger?.showOnce) sessionStorage.setItem(storageKey, '1');
+		if (trigger?.showOnce) session.set(storageKey, '1');
 	}
 
 	// Auto triggers (page load, delay, scroll, exit-intent, inactivity, in-view,
@@ -77,7 +78,7 @@ const Button = ({ attributes, EleId, storeKey = EleId, innerContent = null, isEd
 				(button?.image?.url && <img src={button.image.url} alt={button.image.alt || ''} className='bpsmb-btn bpsmb-btnImage' onClick={open} role='button' tabIndex={0} onKeyDown={(e) => { if ('Enter' === e.key || ' ' === e.key) { e.preventDefault(); open(); } }} />)
 				: 'link' === button?.type ?
 					<a href='#' className='bpsmb-btn bpsmb-btnLink' onClick={(e) => { e.preventDefault(); open(); }}>{triggerContent}</a>
-					: <button onClick={open} className='bpsmb-btn'>{triggerContent}</button>
+					: <button type='button' onClick={open} className='bpsmb-btn'>{triggerContent}</button>
 			}
 		</div>}
 

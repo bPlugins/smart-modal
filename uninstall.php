@@ -6,6 +6,12 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Another copy of the plugin, in another folder, is active and uses the same settings: keep them. Every copy sets
+// BPSMB_DIR_PATH when it runs. Smart Modal Pro may not, but it has bpsmb_fs().
+if ( defined( 'BPSMB_DIR_PATH' ) ? basename( BPSMB_DIR_PATH ) !== dirname( WP_UNINSTALL_PLUGIN ) : function_exists( 'bpsmb_fs' ) ) {
+	return;
+}
+
 // The opt-in data Freemius Lite stored for this plugin. Entries of other plugins stay.
 require_once __DIR__ . '/vendor/freemius-lite/inc/Uninstall.php';
 fs_lite_uninstall( 'smart-modal' );

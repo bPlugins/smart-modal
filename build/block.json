@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "bpsmb/smart-modal-block",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "title": "Smart Modal",
   "category": "widgets",
   "description": "Modal builder block. Create popup/modal easily.",

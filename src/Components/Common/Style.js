@@ -1,7 +1,11 @@
 import { getTypoCSS, getColorsCSS, getMultiShadowCSS, getBorderBoxCSS } from '../../../../bpl-tools/utils/getCSS'
 import { sanitizeCSSValue as css } from '../../../../bpl-tools/utils/common';
 
-const box = value => css(Object.values(value || {}).filter(Boolean).join(' '));
+// Always top, right, bottom, left: a side that was cleared and set again is saved last.
+const box = value => {
+	const sides = ['top', 'right', 'bottom', 'left'].map(side => value?.[side] || '');
+	return sides.some(Boolean) ? css(sides.map(side => side || '0').join(' ')) : '';
+};
 const num = (value, fallback = 0) => Number.isFinite(parseFloat(value)) ? parseFloat(value) : fallback;
 
 // Class names up to 1.4.2 had no prefix. Custom CSS saved then still names them, so each one matches the new name too.
@@ -90,13 +94,13 @@ const Style = ({ attributes, EleId, allowCustomCSS = true }) => {
 			z-index:${layer + 1};
 		}
 
-		${areaSl} svg {
+		${areaSl} .bpsmb-closeIcon svg {
 			width:${num(closeIcon?.size) || 20}px;
 			height:${num(closeIcon?.size) || 20}px;
 			fill:${css(closeIcon?.color)};
 		}
 
-		${areaSl} svg:hover {
+		${areaSl} .bpsmb-closeIcon svg:hover {
 			fill:${css(closeIcon?.hColor)};
 		}
 

@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: modal, popup, content, lightbox, block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -50,7 +50,7 @@ Everything above is free. Smart Modal Pro is a separate plugin that adds server-
 
 = How to use Smart Modal =
 - First, install the Smart Modal plugin from the WordPress dashboard.
-- Add the Block Name from the block category called "widgets" in the Gutenberg editor.
+- Add the **Smart Modal** block from the "Widgets" category in the block editor.
 - You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
@@ -149,7 +149,25 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.4.4 - 2 January, 2027 =
+* Security: Modals can be read through the REST API only by users who may edit them. Before, anyone could read a published modal there.
+* Fixed: Deleting a second, inactive copy of the plugin removed settings the active copy still uses.
+* Fixed: A modal opened by scroll, exit-intent, inactivity or element in view opened again after the visitor closed it. It now opens once per page view.
+* Fixed: The button and modal were missing when a speed plugin delays scripts.
+* Fixed: The page stayed locked after two modals had been open.
+* Fixed: Modals were missing for visitors whose browser blocks storage.
+* Fixed: New and returning visitor rules were wrong for the second modal on a page, and limits of blocks placed directly in pages were shared between different modals. Running limits of those blocks start again once.
+* Fixed: The close icon's size and color were also applied to other icons inside the modal.
+* Fixed: Padding could land on the wrong side after one side was cleared.
+* Fixed: Shortcodes and embeds did not work inside a modal shown by its shortcode.
+* Fixed: Theme colors with light-dark() were replaced by the default.
+* Fixed: Custom CSS was cut off at a "<", such as in @media (width <= 600px).
+* Fixed: The button sent the form around it.
+* Improved: The Tab key stays inside an open modal that covers the page, and focus returns to the button after closing.
+* Improved: The default button and title texts and the dashboard changelog can be translated.
+
 = 1.4.3 - 1 January, 2027 =
+* Note: Not released on its own on WordPress.org; these changes arrived with 1.4.4.
 * Security: Fixed stored cross-site scripting through the modal description and the block's data on the page. Please update.
 * Security: Colors, sizes, fonts, shadows, borders and the title tag are checked before they are printed. An invalid value falls back to the block's default; your saved settings are not changed.
 * Security: Custom CSS is printed only when the post's author may use unfiltered HTML (administrators and editors by default; super admins on multisite).
@@ -235,7 +253,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Upgrade Notice ==
 
-= 1.4.3 =
+= 1.4.4 =
 Security release, please update. Google Fonts are now off until you turn them on in the plugin's Settings. Clear your page cache after updating.
 
 = 1.4.2 =
@@ -291,7 +309,7 @@ Local storage stays until the visitor clears it; session storage is removed when
 
 == Source Code ==
 
-The files in `build/` are compiled from the source at https://github.com/bPlugins/smart-modal. Each release from 1.4.3 on has a tag there, such as `v1.4.3`.
+The files in `build/` are compiled from the source at https://github.com/bPlugins/smart-modal. Each release from 1.4.3 on has a tag there, such as `v1.4.4`.
 
 The build also needs our shared library, https://github.com/bPlugins/bpl-tools, at commit `0d99103c0598e52a2886f89d9ed311cb5321bff5`, in a folder beside the plugin:
 
@@ -303,7 +321,7 @@ To build with Node.js 20 or later:
 
 `git clone https://github.com/bPlugins/bpl-tools
 git -C bpl-tools checkout 0d99103c0598e52a2886f89d9ed311cb5321bff5
-git clone --branch v1.4.3 https://github.com/bPlugins/smart-modal
+git clone --branch v1.4.4 https://github.com/bPlugins/smart-modal
 cd smart-modal
 npm ci
 npm run build`
@@ -313,9 +331,8 @@ npm run build`
 
 * [Freemius Lite](https://github.com/bPlugins/freemius-lite-sdk) 2.3.5 - GPL-2.0-or-later. Opt-in screen. The source of its `build/` files is in that repository at tag `v2.3.5`. Changed: an ABSPATH check was added to its two `build/*.asset.php` files.
 * [bpl-tools](https://github.com/bPlugins/bpl-tools) - GPL-2.0-or-later. Editor controls and dashboard.
-* [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT. Dashboard pages. Includes cookie 0.4.2 and set-cookie-parser 2.7.3 (MIT).
+* [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT. Dashboard pages.
 * [Immer](https://github.com/immerjs/immer) 11.2.26 - MIT. Editing settings.
 * [Ace](https://github.com/ajaxorg/ace-builds) 1.45.2 - BSD-3-Clause. Custom CSS editor.
 * [react-ace](https://www.npmjs.com/package/react-ace) 15.0.0 - MIT. Includes diff-match-patch 1.0.5 (Apache-2.0) and prop-types 15.8.1 (MIT).
-* [dnd kit](https://github.com/clauderic/dnd-kit) core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2 - MIT. Sorting in the editor.
 * [fast-equals](https://github.com/planttheidea/fast-equals) 5.4.8 - MIT. Comparing settings.

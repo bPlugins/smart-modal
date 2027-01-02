@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Smart Modal – Create Custom Popups with Trigger Options
  * Description: Modal builder block. Create popup/modal easily.
- * Version: 1.4.3
+ * Version: 1.4.4
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -61,7 +61,7 @@ if ( ! function_exists( 'bpsmb_fs' ) ) {
 	do_action( 'bpsmb_fs_loaded' );
 }
 
-define( 'BPSMB_VERSION', '1.4.3' );
+define( 'BPSMB_VERSION', '1.4.4' );
 define( 'BPSMB_FILE', __FILE__ );
 define( 'BPSMB_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
