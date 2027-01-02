@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: modal, popup, content, lightbox, block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -149,7 +149,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.4.5 - 2 January, 2027 =
+* Removed: Freemius Lite and its opt-in screen. The plugin no longer asks for usage data, opens a page after activation or contacts Freemius or the bPlugins server.
+* Removed: The opt-in data stored by older versions is deleted after the update. Entries of other plugins are kept.
+
 = 1.4.4 - 2 January, 2027 =
+* Note: Not released on its own on WordPress.org; these changes arrived with 1.4.5.
 * Security: Modals can be read through the REST API only by users who may edit them. Before, anyone could read a published modal there.
 * Fixed: Deleting a second, inactive copy of the plugin removed settings the active copy still uses.
 * Fixed: A modal opened by scroll, exit-intent, inactivity or element in view opened again after the visitor closed it. It now opens once per page view.
@@ -167,7 +172,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Improved: The default button and title texts and the dashboard changelog can be translated.
 
 = 1.4.3 - 1 January, 2027 =
-* Note: Not released on its own on WordPress.org; these changes arrived with 1.4.4.
+* Note: Not released on its own on WordPress.org; these changes arrived with 1.4.5.
 * Security: Fixed stored cross-site scripting through the modal description and the block's data on the page. Please update.
 * Security: Colors, sizes, fonts, shadows, borders and the title tag are checked before they are printed. An invalid value falls back to the block's default; your saved settings are not changed.
 * Security: Custom CSS is printed only when the post's author may use unfiltered HTML (administrators and editors by default; super admins on multisite).
@@ -253,8 +258,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Upgrade Notice ==
 
-= 1.4.4 =
-Security release, please update. Google Fonts are now off until you turn them on in the plugin's Settings. Clear your page cache after updating.
+= 1.4.5 =
+Security release, please update. The opt-in screen and its data are removed. Google Fonts are now off until you turn them on in the plugin's Settings. Clear your page cache after updating.
 
 = 1.4.2 =
 Adds a sale page to the dashboard. No change to your modals.
@@ -274,15 +279,6 @@ Smart Modal works without any outside service, and activating it or opening its 
 * **What is sent:** the font's name, and what a browser always sends: IP address, browser type and the site's address. The font files come from a second Google host.
 * **Hosts:** `fonts.googleapis.com` and `fonts.gstatic.com`
 * **Terms:** https://developers.google.com/fonts/terms - **Privacy:** https://policies.google.com/privacy
-
-= Freemius, through the bPlugins server (optional opt-in) =
-
-* **What and why:** lets us email you about updates, security fixes and offers, and shows us which WordPress and PHP versions to support.
-* **When:** only after an administrator clicks the Allow button on the opt-in screen. If you skip it, nothing is sent. After opting in, your server also contacts the bPlugins server when the plugin is activated or deactivated and when you change your choice. You can opt out at any time from the Opt Out link on the Plugins screen.
-* **What is sent when you opt in:** your first and last name and email address; the site's name, address, language and a random site ID; whether the site runs on localhost; the WordPress, PHP, plugin and SDK versions; the address to return to in your dashboard; and your opt-in choices. The list of your plugins and themes is never sent.
-* **What is sent on activation and deactivation:** the same site details and versions, and whether the plugin is active.
-* **Hosts:** `https://wp.freemius.com` (the opt-in form, sent by your browser) and `https://api.bplugins.com` (requests from your server, which passes them on to Freemius)
-* **Terms:** https://freemius.com/terms/ and https://bplugins.com/terms-of-service/ - **Privacy:** https://freemius.com/privacy/ and https://bplugins.com/privacy-policy/
 
 = Freemius checkout =
 
@@ -309,7 +305,7 @@ Local storage stays until the visitor clears it; session storage is removed when
 
 == Source Code ==
 
-The files in `build/` are compiled from the source at https://github.com/bPlugins/smart-modal. Each release from 1.4.3 on has a tag there, such as `v1.4.4`.
+The files in `build/` are compiled from the source at https://github.com/bPlugins/smart-modal. Each release from 1.4.3 on has a tag there, such as `v1.4.5`.
 
 The build also needs our shared library, https://github.com/bPlugins/bpl-tools, at commit `0d99103c0598e52a2886f89d9ed311cb5321bff5`, in a folder beside the plugin:
 
@@ -321,7 +317,7 @@ To build with Node.js 20 or later:
 
 `git clone https://github.com/bPlugins/bpl-tools
 git -C bpl-tools checkout 0d99103c0598e52a2886f89d9ed311cb5321bff5
-git clone --branch v1.4.4 https://github.com/bPlugins/smart-modal
+git clone --branch v1.4.5 https://github.com/bPlugins/smart-modal
 cd smart-modal
 npm ci
 npm run build`
@@ -329,7 +325,6 @@ npm run build`
 
 == Third-Party Libraries ==
 
-* [Freemius Lite](https://github.com/bPlugins/freemius-lite-sdk) 2.3.5 - GPL-2.0-or-later. Opt-in screen. The source of its `build/` files is in that repository at tag `v2.3.5`. Changed: an ABSPATH check was added to its two `build/*.asset.php` files.
 * [bpl-tools](https://github.com/bPlugins/bpl-tools) - GPL-2.0-or-later. Editor controls and dashboard.
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT. Dashboard pages.
 * [Immer](https://github.com/immerjs/immer) 11.2.26 - MIT. Editing settings.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Smart Modal – Create Custom Popups with Trigger Options
  * Description: Modal builder block. Create popup/modal easily.
- * Version: 1.4.4
+ * Version: 1.4.5
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -22,46 +22,27 @@ if ( function_exists( 'bpsmb_fs' ) ) {
 }
 
 /**
- * Freemius (Lite) bootstrap.
+ * Lets Smart Modal Pro be activated while this plugin is active: Pro then calls bpsmb_fs()->set_basename(). Without the
+ * function Pro takes this plugin for version 1.0.x, switches it off and does not start itself. It does nothing else.
  *
- * Declared inside an if: PHP declares a top-level function before the file runs, so the check above would
- * always find it. Smart Modal Pro also calls bpsmb_fs()->set_basename() when it is activated while this
- * plugin is loaded; in Freemius Lite that does nothing.
+ * Declared inside an if: PHP declares a top-level function before the file runs, so the check above would always find it.
  */
 if ( ! function_exists( 'bpsmb_fs' ) ) {
 	/**
-	 * Starts Freemius Lite once and returns it.
+	 * Returns the object Smart Modal Pro expects.
 	 */
 	function bpsmb_fs() {
-		global $bpsmb_fs;
+		static $handoff = null;
 
-		if ( ! isset( $bpsmb_fs ) ) {
-			require_once __DIR__ . '/vendor/freemius-lite/start.php';
-
-			$bpsmb_fs = fs_lite_dynamic_init(
-				[
-					'id'         => '35199',
-					'slug'       => 'smart-modal',
-					'type'       => 'plugin',
-					'public_key' => 'pk_3ed3e27c148a113d40ea2716cde79',
-					'is_premium' => false,
-					'__FILE__'   => __FILE__,
-					'icon'       => plugin_dir_url( __FILE__ ) . 'assets/images/icon.png',
-					'menu'       => [
-						'slug'       => 'edit.php?post_type=bpsmb',
-						'first-path' => 'edit.php?post_type=bpsmb&page=smart-modal#/welcome',
-						'support'    => false,
-					],
-				]
-			);
+		if ( null === $handoff ) {
+			require_once __DIR__ . '/includes/ProHandoff.php';
+			$handoff = new BPSMB_SModal\BPSMB_Pro_Handoff();
 		}
-		return $bpsmb_fs;
+		return $handoff;
 	}
-	bpsmb_fs();
-	do_action( 'bpsmb_fs_loaded' );
 }
 
-define( 'BPSMB_VERSION', '1.4.4' );
+define( 'BPSMB_VERSION', '1.4.5' );
 define( 'BPSMB_FILE', __FILE__ );
 define( 'BPSMB_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSMB_DIR_PATH', plugin_dir_path( __FILE__ ) );

@@ -16,14 +16,4 @@ extra_source() {
 	guard shortcode/admin-menu.php "'rest_controller_class'\s*=> BPSMB_REST_Controller::class" "visitors can read modals through the REST API again (1.4.4)"
 	guard includes/RestController.php "current_user_can\( get_post_type_object\( \\\$this->post_type \)->cap->edit_posts \)" "the REST API no longer asks for the right to edit modals (1.4.4)"
 	guard uninstall.php "basename\( BPSMB_DIR_PATH \) !== dirname\( WP_UNINSTALL_PLUGIN \)" "deleting an inactive copy removes settings of the active one again (1.4.4)"
-	# Opt-in through a crafted link (Freemius Lite 2.3.5).
-	guard vendor/freemius-lite/inc/FreemiusAdmin.php "wp_verify_nonce\(\\\$wpnonce, \\\$this->config->slug \. '_activate_new'\)" "the opt-in no longer checks its nonce (Freemius Lite 2.3.5)"
-}
-
-# Checks on the build.
-extra_build() {
-	# The licence-check rule is off for vendor/freemius-lite (see wporg-ci.conf); our own files must stay free of it.
-	while IFS=: read -r file line _; do
-		[ -n "$file" ] && annotate error "${file#"$DIR"/}" "$line" "Licence or plan check in the plugin's own code [licence-check]"
-	done < <(grep -rnE '(can_use_premium_code|is_paying|premium_only|->is_plan\(|is_premium\(\))' "$DIR" --include='*.php' --include='*.js' --exclude-dir=vendor)
 }

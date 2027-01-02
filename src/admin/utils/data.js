@@ -196,6 +196,11 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			version: '1.4.5 - 2 January, 2027',
+			type: 'update',
+			list: [__('<strong>Remove</strong> The opt-in screen and the data it stored. The plugin no longer asks for usage data.', 'smart-modal')],
+		},
+		{
 			version: '1.4.4 - 2 January, 2027',
 			type: 'security',
 			list: [

@@ -49,6 +49,9 @@ class BPSMB_Smart_Modal {
 		require_once BPSMB_DIR_PATH . 'includes/GoogleFonts.php';
 		new BPSMB_SModal\BPSMB_Google_Fonts();
 
+		require_once BPSMB_DIR_PATH . 'includes/LegacyData.php';
+		new BPSMB_SModal\BPSMB_Legacy_Data();
+
 		require_once BPSMB_DIR_PATH . 'includes/RestController.php';
 		require_once BPSMB_DIR_PATH . 'shortcode/admin-menu.php';
 		new BPSMB_SModal\BPSMB_Admin_Menu();

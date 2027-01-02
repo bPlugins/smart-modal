@@ -1,6 +1,6 @@
 {
 	"name": "smart-modal",
-	"version": "1.4.4",
+	"version": "1.4.5",
 	"description": "Modal builder block. Create popup/modal easily.",
 	"author": "bPlugins",
 	"license": "GPL-3.0-or-later",
@@ -18,7 +18,7 @@
 		"i18n": "npm run i18n-pot",
 		"find-ds": "find . -name '.DS_Store' -delete",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"zip": "npm run clean:cache && npm run build && npm run i18n && npm run find-ds && rm -f smart-modal.zip && cd .. && zip -r smart-modal/smart-modal.zip smart-modal/smart-modal.php smart-modal/uninstall.php smart-modal/shortcode smart-modal/includes smart-modal/assets smart-modal/build smart-modal/languages smart-modal/vendor smart-modal/readme.txt -x '*/.DS_Store' '*.map'"
+		"zip": "npm run clean:cache && npm run build && npm run i18n && npm run find-ds && rm -f smart-modal.zip && cd .. && zip -r smart-modal/smart-modal.zip smart-modal/smart-modal.php smart-modal/uninstall.php smart-modal/shortcode smart-modal/includes smart-modal/assets smart-modal/build smart-modal/languages smart-modal/readme.txt -x '*/.DS_Store' '*.map'"
 	},
 	"dependencies": {
 		"immer": "11.2.26",

@@ -12,9 +12,10 @@ if ( defined( 'BPSMB_DIR_PATH' ) ? basename( BPSMB_DIR_PATH ) !== dirname( WP_UN
 	return;
 }
 
-// The opt-in data Freemius Lite stored for this plugin. Entries of other plugins stay.
-require_once __DIR__ . '/vendor/freemius-lite/inc/Uninstall.php';
-fs_lite_uninstall( 'smart-modal' );
+// The opt-in data of versions up to 1.4.4. Entries of other plugins stay.
+require_once __DIR__ . '/includes/LegacyData.php';
+BPSMB_SModal\BPSMB_Legacy_Data::remove();
+delete_option( BPSMB_SModal\BPSMB_Legacy_Data::DONE );
 
 delete_option( 'bpsmb_google_fonts' );
 
